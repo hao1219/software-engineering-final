@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>威秀影城（重製版）</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- 導覽列 -->
+  <header class="navbar">
+    <div class="logo">VIESHOW</div>
+    <nav>
+      <a href="#">電影時刻</a>
+      <a href="#">影城介紹</a>
+      <a href="#">會員專區</a>
+    </nav>
+  </header>
+
+  <!-- Banner 區塊 -->
+  <section class="banner">
+    <h1>近期熱門電影</h1>
+    <p>重現威秀影城網站的前端畫面（軟工作業）</p>
+  </section>
+
+  <!-- 電影卡片區 -->
+  <main class="movie-list">
+    <article class="movie-card">
+      <div class="poster"></div>
+      <h2>電影名稱</h2>
+      <p>簡短介紹文字...</p>
+      <button>查看場次</button>
+    </article>
+
+    <article class="movie-card">
+      <div class="poster"></div>
+      <h2>電影名稱2</h2>
+      <p>簡短介紹文字...</p>
+      <button>查看場次</button>
+    </article>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="footer">
+    <p>本網站僅供課程作業練習，非威秀官方網站。</p>
+  </footer>
+</body>
+</html>
