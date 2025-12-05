@@ -1,47 +1,79 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <title>威秀影城（重製版）</title>
+  <meta charset="UTF-8">
+  <title>威秀影城重製版</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <!-- 導覽列 -->
-  <header class="navbar">
-    <div class="logo">VIESHOW</div>
-    <nav>
-      <a href="#">電影時刻</a>
-      <a href="#">影城介紹</a>
-      <a href="#">會員專區</a>
-    </nav>
-  </header>
 
-  <!-- Banner 區塊 -->
-  <section class="banner">
-    <h1>近期熱門電影</h1>
-    <p>重現威秀影城網站的前端畫面（軟工作業）</p>
-  </section>
+<!-- 🔵 NAVBAR 導覽列 -->
+<header class="navbar">
+  <div class="logo">
+    <img src="{{ url_for('static', filename='img/vieshow-logo.png') }}" alt="logo">
+  </div>
+  <nav>
+    <a href="#">影城介紹</a>
+    <a href="#">電影介紹</a>
+    <a href="#">映演品牌</a>
+    <a href="#">餐飲與商品</a>
+    <a href="#">活動公告</a>
+    <a href="#">業務專區</a>
+    <a href="#">娛樂購物</a>
+    <a href="#">會員專區</a>
+  </nav>
+</header>
 
-  <!-- 電影卡片區 -->
-  <main class="movie-list">
-    <article class="movie-card">
-      <div class="poster"></div>
-      <h2>電影名稱</h2>
-      <p>簡短介紹文字...</p>
-      <button>查看場次</button>
-    </article>
+<!-- 🎤 主視覺 Banner區 -->
+<section class="banner">
+  <img src="{{ url_for('static', filename='img/banner.jpg') }}" class="banner-img" alt="banner">
+</section>
 
-    <article class="movie-card">
-      <div class="poster"></div>
-      <h2>電影名稱2</h2>
-      <p>簡短介紹文字...</p>
-      <button>查看場次</button>
-    </article>
-  </main>
+<!-- 🟦 快速訂票區 -->
+<section class="booking">
+  <div class="booking-box">
+    <h2>快速訂票</h2>
 
-  <!-- 頁尾 -->
-  <footer class="footer">
-    <p>本網站僅供課程作業練習，非威秀官方網站。</p>
-  </footer>
+    <select>
+      <option>請選擇影城</option>
+      <option>台北京站威秀</option>
+      <option>台北信義威秀</option>
+    </select>
+
+    <select>
+      <option>請選擇影片</option>
+      <option>電影 A</option>
+      <option>電影 B</option>
+    </select>
+
+    <input type="date">
+    <select>
+      <option>請選擇場次</option>
+    </select>
+
+    <div class="booking-btns">
+      <button class="btn-primary">前往訂票</button>
+      <button class="btn-secondary">查看座位</button>
+    </div>
+  </div>
+
+  <!-- 最新公告 -->
+  <div class="news">
+    <h2>最新公告</h2>
+    <ul>
+      <li><span>2025/12/02</span> 會員生日禮權益調整公告</li>
+      <li><span>2025/10/30</span> 凡爾賽勇卡套召回公告</li>
+      <li><span>2023/03/27</span> 反詐騙公告</li>
+      <li><span>2021/10/28</span> 系統例行維護公告</li>
+      <li><span>2020/12/25</span> 退費服務異動公告</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ⚪ Footer -->
+<footer class="footer">
+  <p>© 2025 威秀影城 VIESHOW Cinemas. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>

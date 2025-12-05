@@ -1,0 +1,123 @@
+body {
+  margin: 0;
+  background: #f5f5f5;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* 🔵 Navbar */
+.navbar {
+  background: #1E4A8F;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 12px 30px;
+}
+
+.navbar img {
+  height: 40px;
+  margin-right: 30px;
+}
+
+.navbar nav a {
+  color: white;
+  margin-right: 20px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.navbar nav a:hover {
+  text-decoration: underline;
+}
+
+/* 🎤 Banner */
+.banner {
+  width: 100%;
+}
+.banner-img {
+  display: block;
+  width: 100%;
+}
+
+/* 🟦 訂票 & 公告區 */
+.booking {
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  background: white;
+}
+
+.booking-box {
+  width: 340px;
+  background: #1E4A8F;
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+}
+
+.booking-box select,
+.booking-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+.booking-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn-primary {
+  flex: 1;
+  background: #0c3170;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-secondary {
+  flex: 1;
+  background: white;
+  color: #1E4A8F;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 最新公告 */
+.news {
+  width: 50%;
+  padding-left: 30px;
+}
+
+.news h2 {
+  color: #1E4A8F;
+}
+
+.news ul {
+  list-style: none;
+  padding: 0;
+}
+
+.news li {
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+.news li span {
+  color: #1E4A8F;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+/* Footer */
+.footer {
+  background: #1E4A8F;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  margin-top: 40px;
+}
