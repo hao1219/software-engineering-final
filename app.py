@@ -34,6 +34,7 @@ def member_profile():
 @app.route("/theater")
 def theater():
     theaters = [
+        # ─── 雙北 ───
         {
             "name": "台北信義威力影城",
             "img": "theater_xinyi.jpg",
@@ -43,13 +44,13 @@ def theater():
         {
             "name": "台北京站威力影城",
             "img": "theater_qsquare.jpg",
-            "address": "台北市大同區市民大道一段209號5樓",
+            "address": "台北市大同區市民大道一段209號5樓（Q square 京站時尚廣場）",
             "tel": "(02) 2552-5511"
         },
         {
             "name": "台北南港 LaLaport 威力影城",
             "img": "theater_nangang.jpg",
-            "address": "台北市南港區經貿二路131號5樓",
+            "address": "台北市南港區經貿二路131號5樓（南港 LaLaport 購物中心）",
             "tel": "(02) 2785-1688"
         },
         {
@@ -58,7 +59,112 @@ def theater():
             "address": "台北市萬華區漢中街52號8樓",
             "tel": "(02) 2312-3232"
         },
+        {
+            "name": "新店裕隆城威力影城",
+            "img": "theater_yulon.jpg",
+            "address": "新北市新店區中興路三段70號7樓（裕隆城）",
+            "tel": "(02) 8911-5221"
+        },
+        {
+            "name": "板橋大遠百威力影城",
+            "img": "theater_banciao.jpg",
+            "address": "新北市板橋區新站路28號10樓（Mega City 板橋大遠百）",
+            "tel": "(02) 7738-6608"
+        },
+        {
+            "name": "中和環球威力影城",
+            "img": "theater_zhonghe.jpg",
+            "address": "新北市中和區中山路三段122號4樓（Global Mall 環球中和）",
+            "tel": "(02) 8226-6063"
+        },
+        {
+            "name": "林口 MITSUI OUTLET PARK 威力影城",
+            "img": "theater_linkou.jpg",
+            "address": "新北市林口區文化三路一段356號3樓（MITSUI OUTLET PARK 林口）",
+            "tel": "(02) 2606-8099"
+        },
+
+        # ─── 桃竹苗 ───
+        {
+            "name": "桃園統領威力影城",
+            "img": "theater_taoyuan_tonlin.jpg",
+            "address": "桃園市桃園區中正路61號9樓（統領廣場 TONLIN PLAZA）",
+            "tel": "(03) 333-3232"
+        },
+        {
+            "name": "桃園桃知道威力影城",
+            "img": "theater_taoyuan_geleven.jpg",
+            "address": "桃園市桃園區南平路301號4樓（桃知道 GELEVEN PLAZA）",
+            "tel": "(03) 317-5353"
+        },
+        {
+            "name": "新竹大遠百威力影城",
+            "img": "theater_hsinchu_fe21.jpg",
+            "address": "新竹市西大路323號8樓（新竹大遠百）",
+            "tel": "(03) 524-1166"
+        },
+        {
+            "name": "新竹巨城威力影城",
+            "img": "theater_hsinchu_bigcity.jpg",
+            "address": "新竹市民權路176號4樓之3（Big City 遠東巨城購物中心）",
+            "tel": "(03) 534-6999"
+        },
+        {
+            "name": "頭份尚順威力影城",
+            "img": "theater_toufen.jpg",
+            "address": "苗栗縣頭份市育樂街8號7樓（尚順購物中心）",
+            "tel": "(037) 686-866"
+        },
+
+        # ─── 中部 ───
+        {
+            "name": "台中大遠百威力影城",
+            "img": "theater_taichung_topcity.jpg",
+            "address": "台中市西屯區臺灣大道三段251號13樓（Top City 台中大遠百）",
+            "tel": "(04) 2258-8511"
+        },
+        {
+            "name": "台中大魯閣新時代威力影城",
+            "img": "theater_taichung_taroko.jpg",
+            "address": "台中市東區復興路四段186號4樓（台中大魯閣新時代購物中心）",
+            "tel": "(04) 2228-0388"
+        },
+
+        # ─── 南部 ───
+        {
+            "name": "台南大遠百威力影城",
+            "img": "theater_tainan_fe21.jpg",
+            "address": "台南市中西區公園路60號6樓（台南大遠百公園店）",
+            "tel": "(06) 600-5566"
+        },
+        {
+            "name": "台南 FOCUS 威力影城",
+            "img": "theater_tainan_focus.jpg",
+            "address": "台南市中西區中山路166號11樓（Focus 時尚流行館）",
+            "tel": "(06) 222-3566"
+        },
+        {
+            "name": "台南南紡威力影城",
+            "img": "theater_tainan_tsmall.jpg",
+            "address": "台南市東區中華東路一段366號5樓、以及中華東路一段358號B1樓（南紡購物中心）",
+            "tel": "(06) 237-2255"
+        },
+        {
+            "name": "高雄大遠百威力影城",
+            "img": "theater_kaohsiung_fe21.jpg",
+            "address": "高雄市苓雅區三多四路21號13樓（高雄大遠百購物中心）",
+            "tel": "(07) 334-5566"
+        },
+
+        # ─── 東部 ───
+        {
+            "name": "花蓮新天堂樂園威力影城",
+            "img": "theater_hualien_paradiso.jpg",
+            "address": "花蓮縣吉安鄉南濱路一段503號3樓（花蓮新天堂樂園購物商場）",
+            "tel": "(03) 842-1133"
+        },
     ]
+
     return render_template("theater.html", theaters=theaters)
 
 
