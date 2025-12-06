@@ -1,91 +1,154 @@
+.movies-breadcrumb {
+  max-width: 1200px;
+  margin: 20px auto 10px;
+  font-size: 14px;
+  color: #666;
+}
+.movies-breadcrumb a {
+  color: #0070c9;
+  text-decoration: none;
+}
+
 .movies-section {
   max-width: 1200px;
-  margin: 30px auto;
+  margin: 0 auto 40px;
 }
 
-.movies-header {
-  margin-bottom: 16px;
+.movies-title {
+  font-size: 28px;
+  color: #1a5cc8;
+  margin-bottom: 20px;
 }
 
-.movies-header .tab {
-  border: none;
-  padding: 8px 16px;
-  margin-right: 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  background: #e5e7eb;
-}
-
-.movies-header .tab.active {
-  background: #2f63b8;
-  color: #fff;
-}
+/* 卡片列表 */
 
 .movie-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
 }
 
 .movie-card {
-  width: 220px;
-  background: #ffffff;
-  border-radius: 8px;
+  background: #fff;
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  padding-bottom: 10px;
 }
 
-.movie-card img {
+.poster-wrap {
+  display: block;
+  position: relative;
+}
+
+.movie-poster {
   width: 100%;
-  height: 300px;
-  object-fit: cover;
+  display: block;
 }
 
-.movie-info {
-  padding: 10px;
+.movie-ribbon {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  background: #f7941d;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 0 4px 4px 0;
 }
 
-.movie-info h3 {
-  margin: 0 0 4px;
+.movie-tags {
+  padding: 8px 10px 0;
+}
+.movie-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 11px;
+  margin: 0 4px 4px 0;
+}
+
+.movie-text {
+  padding: 4px 10px;
+}
+.movie-title-zh {
   font-size: 16px;
+  margin: 4px 0;
+}
+.movie-title-en {
+  font-size: 13px;
+  color: #0070c9;
+  margin: 0 0 4px;
+}
+.movie-date {
+  font-size: 12px;
+  color: #666;
 }
 
-.movie-info p {
-  margin: 0 0 8px;
-  font-size: 13px;
+.movie-more-btn {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 12px;
   color: #555;
 }
 
-.movie-btn {
-  display: inline-block;
-  padding: 6px 12px;
-  background: #2f63b8;
-  color: #fff;
-  border-radius: 4px;
-  font-size: 13px;
-}
-
 /* 詳細頁 */
+
 .movie-detail-section {
   max-width: 1200px;
-  margin: 30px auto;
+  margin: 0 auto 40px;
 }
 
-.detail-inner {
+.detail-main {
   display: flex;
-  gap: 24px;
+  gap: 30px;
+  margin-top: 10px;
 }
 
 .detail-poster img {
   width: 320px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
-.detail-info h1 {
-  margin-top: 0;
+.detail-info {
+  flex: 1;
 }
 
-.detail-info p {
-  font-size: 14px;
-  margin: 4px 0;
+.detail-section-title {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.movie-summary {
+  line-height: 1.6;
+}
+
+.detail-book-btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 24px;
+  background: #1a5cc8;
+  color: #fff;
+  border-radius: 4px;
+}
+
+/* 預告片 */
+
+.detail-trailer {
+  margin-top: 30px;
+}
+
+.trailer-frame-wrap {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+}
+.trailer-frame-wrap iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
 }

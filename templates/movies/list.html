@@ -7,31 +7,72 @@
 {% endblock %}
 
 {% block content %}
+<div class="movies-breadcrumb">
+  首頁 &gt; <span>熱售中</span>
+</div>
+
 <section class="movies-section">
-  <div class="movies-header">
-    <button class="tab active">熱售中</button>
-    <button class="tab">即將上映</button>
-  </div>
+  <h1 class="movies-title">熱售中</h1>
 
   <div class="movie-grid">
-    <!-- 卡片示範，之後可用迴圈跑資料 -->
-    <article class="movie-card">
-      <img src="{{ url_for('static', filename='img/banner.jpg') }}" alt="movie">
-      <div class="movie-info">
-        <h3>電影名稱A</h3>
-        <p>上映日期：2025-12-25</p>
-        <a href="{{ url_for('movie_detail', movie_id=1) }}" class="movie-btn">查看詳情</a>
-      </div>
-    </article>
+    {% for movie in hot_movies %}
+      <article class="movie-card">
+        <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="poster-wrap">
+          <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="movie-poster">
+          {% if movie.ribbon %}
+            <div class="movie-ribbon">{{ movie.ribbon }}</div>
+          {% endif %}
+        </a>
 
-    <article class="movie-card">
-      <img src="{{ url_for('static', filename='img/banner.jpg') }}" alt="movie">
-      <div class="movie-info">
-        <h3>電影名稱B</h3>
-        <p>上映日期：2025-12-31</p>
-        <a href="{{ url_for('movie_detail', movie_id=2) }}" class="movie-btn">查看詳情</a>
-      </div>
-    </article>
+        <div class="movie-tags">
+          {% for tag in movie.tags or [] %}
+            <span class="movie-tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+
+        <div class="movie-text">
+          <h2 class="movie-title-zh">{{ movie.title }}</h2>
+          {% if movie.title_en %}
+            <p class="movie-title-en">{{ movie.title_en }}</p>
+          {% endif %}
+          <p class="movie-date">{{ movie.release_date }}</p>
+        </div>
+
+        <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="movie-more-btn">more</a>
+      </article>
+    {% endfor %}
   </div>
+
+  {% if coming_movies %}
+    <h1 class="movies-title" style="margin-top:40px;">即將上映</h1>
+    <div class="movie-grid">
+      {% for movie in coming_movies %}
+        <article class="movie-card">
+          <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="poster-wrap">
+            <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="movie-poster">
+            {% if movie.ribbon %}
+              <div class="movie-ribbon">{{ movie.ribbon }}</div>
+            {% endif %}
+          </a>
+
+          <div class="movie-tags">
+            {% for tag in movie.tags or [] %}
+              <span class="movie-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="movie-text">
+            <h2 class="movie-title-zh">{{ movie.title }}</h2>
+            {% if movie.title_en %}
+              <p class="movie-title-en">{{ movie.title_en }}</p>
+            {% endif %}
+            <p class="movie-date">{{ movie.release_date }}</p>
+          </div>
+
+          <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="movie-more-btn">more</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
 </section>
 {% endblock %}

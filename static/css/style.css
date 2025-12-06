@@ -165,3 +165,43 @@ body {
 .slide-btn:hover {
   color: #1E4A8F;
 }
+
+.movie-detail-container {
+    display: flex;
+    gap: 40px;
+    margin: 40px;
+}
+
+.poster img {
+    width: 330px;
+    border-radius: 8px;
+}
+
+.movie-info h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+.movie-info .eng {
+    color: #4d4d4d;
+    font-weight: 400;
+}
+
+.tags {
+    margin: 15px 0;
+}
+.tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #e6e6e6;
+    border-radius: 8px;
+    margin-right: 6px;
+}
+
+.btn-buy {
+    display: inline-block;
+    background: #005bbb;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
