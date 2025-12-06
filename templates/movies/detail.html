@@ -49,7 +49,10 @@
         <p class="movie-summary">{{ movie.description }}</p>
       {% endif %}
 
-      <a href="{{ url_for('booking_select') }}" class="detail-book-btn">立即訂票</a>
+      <a href="{{ url_for('booking_select', movie=movie.id) }}" class="detail-book-btn">
+        立即訂票
+      </a>
+
     </div>
   </div>
 
