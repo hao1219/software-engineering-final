@@ -21,13 +21,15 @@
     <div class="left-area">
 
       <!-- 側邊灰色選單 -->
-      <ul class="side-menu">
-        <li class="active">線上訂票</li>
-        <li>售票公告</li>
-        <li>入場須知</li>
-        <li>場次查詢</li>
-      </ul>
-
+    <ul class="side-menu">
+      <li class="active">
+        <a href="{{ url_for('booking_select') }}">線上訂票</a>
+      </li>
+      <li><a href="#">售票公告</a></li>
+      <li><a href="#">入場須知</a></li>
+      <li><a href="#">場次查詢</a></li>
+    </ul>
+    
       <!-- 藍色快速訂票框 -->
       <div class="booking-panel">
         <div class="booking-header">
