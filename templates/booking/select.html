@@ -10,26 +10,32 @@
 <section class="booking-section">
   <h1>線上訂票 - 選擇場次</h1>
 
-  <!-- 提交到下一步 -->
   <form class="booking-form" action="{{ url_for('booking_ticket') }}" method="get">
 
     <!-- 影城 -->
     <label>影城
       <select name="theater">
-        <option {% if theater == "" %}selected{% endif %}>請選擇影城</option>
-        <option {% if theater == "台北信義威力影城" %}selected{% endif %}>台北信義威秀影城</option>
-        <option {% if theater == "台北京站威力影城" %}selected{% endif %}>台北京站威秀影城</option>
-        <option {% if theater == "台北南港 LaLaport 威力影城" %}selected{% endif %}>台北南港 LaLaport 威秀影城</option>
-        <option {% if theater == "台北西門威力影城" %}selected{% endif %}>台北西門威秀影城</option>
+        <option value="" {% if theater == "" %}selected{% endif %}>請選擇影城</option>
+        <option value="台北信義威秀影城" {% if theater == "台北信義威秀影城" %}selected{% endif %}>台北信義威秀影城</option>
+        <option value="台北京站威秀影城" {% if theater == "台北京站威秀影城" %}selected{% endif %}>台北京站威秀影城</option>
+        <option value="台北南港 LaLaport 威秀影城" {% if theater == "台北南港 LaLaport 威秀影城" %}selected{% endif %}>台北南港 LaLaport 威秀影城</option>
+        <option value="台北西門威秀影城" {% if theater == "台北西門威秀影城" %}selected{% endif %}>台北西門威秀影城</option>
       </select>
     </label>
 
     <!-- 電影 -->
     <label>電影
       <select name="movie">
-        <option value="" {% if movie == "" %}selected{% endif %}>請選擇電影</option>
-        <option value="A" {% if movie == "A" %}selected{% endif %}>電影 A</option>
-        <option value="B" {% if movie == "B" %}selected{% endif %}>電影 B</option>
+        <option value="">請選擇電影</option>
+
+        {% for m in movies %}
+          {% if m.status == "now" %}
+            <option value="{{ m.id }}"
+                    {% if movie == m.id|string %}selected{% endif %}>
+              {{ m.title }}
+            </option>
+          {% endif %}
+        {% endfor %}
       </select>
     </label>
 
@@ -41,14 +47,13 @@
     <!-- 場次 -->
     <label>場次
       <select name="time">
-        <option {% if time == "" %}selected{% endif %}>請選擇場次</option>
-        <option {% if time == "12:30" %}selected{% endif %}>12:30</option>
-        <option {% if time == "15:00" %}selected{% endif %}>15:00</option>
-        <option {% if time == "18:00" %}selected{% endif %}>18:00</option>
+        <option value="" {% if time == "" %}selected{% endif %}>請選擇場次</option>
+        <option value="12:30" {% if time == "12:30" %}selected{% endif %}>12:30</option>
+        <option value="15:00" {% if time == "15:00" %}selected{% endif %}>15:00</option>
+        <option value="18:00" {% if time == "18:00" %}selected{% endif %}>18:00</option>
       </select>
     </label>
 
-    <!-- 下一步按鈕（使用你的 class，不改動樣式） -->
     <button type="submit" class="booking-next-btn">
       下一步：選擇票種 / 餐飲
     </button>
