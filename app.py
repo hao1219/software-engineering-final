@@ -85,7 +85,7 @@ MOVIES = [
         "genre": "動作 / 科幻",
         "description": "潘朵拉星球再度陷入危機，傑克一家必須面對新的敵人與古老的力量。",
         "poster_url": "/static/img/movie_avatar.jpg",
-        "trailer_url": "https://www.youtube.com/embed/7-rGhVNwULA",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位", "3D 數位", "IMAX 3D", "GC 3D 數位"],
         "ribbon": "即將開賣",
     },
@@ -101,7 +101,7 @@ MOVIES = [
         "genre": "動畫 / 喜劇",
         "description": "茱蒂與尼克遇上全新案件，動物城再度陷入一連串不可思議的事件。",
         "poster_url": "/static/img/movie_zootopia2.jpg",
-        "trailer_url": "https://www.youtube.com/embed/hjcMMIPRlTY",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位", "3D 數位", "IMAX", "4DX 3D"],
         "ribbon": "全版本",
     },
@@ -117,7 +117,7 @@ MOVIES = [
         "genre": "歌舞 / 奇幻",
         "description": "翡翠城的命運即將改寫，兩位女巫之間的羈絆將迎來最終考驗。",
         "poster_url": "/static/img/movie_wicked2.jpg",
-        "trailer_url": "https://www.youtube.com/embed/oJMTgaIce58",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位", "A+", "TITAN"],
         "ribbon": "全版本",
     },
@@ -133,7 +133,7 @@ MOVIES = [
         "genre": "犯罪 / 驚悚",
         "description": "四騎士回歸，再次以魔術對抗更龐大的陰謀與神秘對手。",
         "poster_url": "/static/img/movie_nysm3.jpg",
-        "trailer_url": "https://www.youtube.com/embed/lzgp8IQK4_M",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位", "GC 數位"],
         "ribbon": "票房冠軍",
     },
@@ -149,7 +149,7 @@ MOVIES = [
         "genre": "動畫 / 動作",
         "description": "咒術師與咒靈在澀谷全面開戰，五條悟與虎杖悠仁面臨史上最危急的一夜。",
         "poster_url": "/static/img/movie_jujutsu.jpg",
-        "trailer_url": "https://www.youtube.com/embed/Y1MEy7Z_RAU",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位", "4DX"],
         "ribbon": "票房前五",
     },
@@ -165,7 +165,7 @@ MOVIES = [
         "genre": "動作 / 科幻",
         "description": "獵食者再度降臨荒漠星球，戰火全面升級，生存規則重置。",
         "poster_url": "/static/img/movie_predator.jpg",
-        "trailer_url": "https://www.youtube.com/embed/iJE5eCkt4Aw",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位"],
         "ribbon": "票房前五"
     },
@@ -181,7 +181,7 @@ MOVIES = [
         "genre": "劇情",
         "description": "在迷霧深鎖的北方小鎮，一對戀人面臨無法回頭的命運交匯。",
         "poster_url": "/static/img/movie_foggy.jpg",
-        "trailer_url": "https://www.youtube.com/embed/5DFYU-LT1V0",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位", "A+", "TITAN"],
         "ribbon": "票房前五"
     },
@@ -197,7 +197,7 @@ MOVIES = [
         "genre": "動畫 / 動作",
         "description": "蕾澤登場，愛與殺戮交織，地獄之門再度開啟。",
         "poster_url": "/static/img/movie_chainsaw.jpg",
-        "trailer_url": "https://www.youtube.com/embed/ttUwLaUr-a0",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["數位"],
         "ribbon": "票房前五"
     },
@@ -213,7 +213,7 @@ MOVIES = [
         "genre": "演唱會 / VR",
         "description": "全球首創 VR 沉浸式演唱會，零距離感受舞台心跳衝擊。",
         "poster_url": "/static/img/movie_txt.jpg",
-        "trailer_url": "https://www.youtube.com/embed/Ay-AWkSorSc",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["VR MM"],
         "ribbon": "VR電影"
     },
@@ -229,7 +229,7 @@ MOVIES = [
         "genre": "冒險 / 驚悚",
         "description": "巨蛇甦醒、捕獵開始，叢林深處的恐懼無處遁形。",
         "poster_url": "/static/img/movie_anaconda.jpg",
-        "trailer_url": "https://www.youtube.com/embed/F7YAYshlVDA",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxxx",
         "tags": ["特別場", "TITAN 特別場"],
         "ribbon": "特別場"
     },
@@ -245,7 +245,7 @@ MOVIES = [
         "genre": "愛情 / 劇情",
         "description": "在命運的交錯月台，一段錯過又重逢的愛情故事。",
         "poster_url": "/static/img/movie_eternity.jpg",
-        "trailer_url": "https://www.youtube.com/embed/lROo8j8lXwk",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "護 6+"
     },
@@ -261,7 +261,7 @@ MOVIES = [
         "genre": "動作 / 追殺",
         "description": "她是獵人也是獵物，在城市間展開一場限時救援任務。",
         "poster_url": "/static/img/movie_lioness.jpg",
-        "trailer_url": "https://www.youtube.com/embed/vAULe5VBw4s",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "輔 15+"
     },
@@ -277,7 +277,7 @@ MOVIES = [
         "genre": "成長 / 劇情",
         "description": "青春裡的迷惘與微光，女孩們踏上成長旅途。",
         "poster_url": "/static/img/movie_girl.jpg",
-        "trailer_url": "https://www.youtube.com/embed/5slHQOBCDf4",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "輔 12+"
     },
@@ -293,7 +293,7 @@ MOVIES = [
         "genre": "劇情",
         "description": "愛與選擇，在青春裡留下最深刻的印記。",
         "poster_url": "/static/img/movie_lefthand.jpg",
-        "trailer_url": "https://www.youtube.com/embed/sjp_UuBZI_Q",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "輔 12+"
     },
@@ -309,7 +309,7 @@ MOVIES = [
         "genre": "音樂 / 演唱會",
         "description": "她們是唯一，不容取代的存在。",
         "poster_url": "/static/img/movie_twice.jpg",
-        "trailer_url": "https://www.youtube.com/embed/eXRoI1k5qks",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位 應援場"],
         "ribbon": "普 0+"
     },
@@ -325,7 +325,7 @@ MOVIES = [
         "genre": "運動 / 勵志",
         "description": "每一步都值得，人生的賽跑沒有終點。",
         "poster_url": "/static/img/movie_100m.jpg",
-        "trailer_url": "https://www.youtube.com/embed/zPiktFibtKU",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "普 0+"
     },
@@ -341,7 +341,7 @@ MOVIES = [
         "genre": "家庭 / 親情",
         "description": "家，是最複雜也是最溫暖的地方。",
         "poster_url": "/static/img/movie_family.jpg",
-        "trailer_url": "https://www.youtube.com/embed/zPiktFibtKU",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "護 6+"
     },
@@ -357,7 +357,7 @@ MOVIES = [
         "genre": "犯罪 / 懸疑",
         "description": "時間，是唯一的敵人。",
         "poster_url": "/static/img/movie_96.jpg",
-        "trailer_url": "https://www.youtube.com/embed/55MGF0stYzk",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "輔 12+"
     },
@@ -373,7 +373,7 @@ MOVIES = [
         "genre": "動畫 / 喜劇",
         "description": "超級舞力重磅登場，春日部街舞嗨翻全城！",
         "poster_url": "/static/img/movie_shinchan.jpg",
-        "trailer_url": "https://www.youtube.com/embed/2y6ynU-6ubc",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "普 0+"
     },
@@ -389,7 +389,7 @@ MOVIES = [
         "genre": "熱血 / 動作",
         "description": "在無限城再戰，宿命之火永不熄滅。",
         "poster_url": "/static/img/movie_demons.jpg",
-        "trailer_url": "https://www.youtube.com/embed/xLnogE9T46o",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "輔 12+"
     },
@@ -405,7 +405,7 @@ MOVIES = [
         "genre": "推理 / 犯罪",
         "description": "真相，永遠只有一個。",
         "poster_url": "/static/img/movie_conan.jpg",
-        "trailer_url": "https://www.youtube.com/embed/ChPerPg8ZEg",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["IMAX"],
         "ribbon": "護 6+"
     },
@@ -421,7 +421,7 @@ MOVIES = [
         "genre": "賽車 / 競技",
         "description": "極速人生，再創紀錄。",
         "poster_url": "/static/img/movie_f1.jpg",
-        "trailer_url": "https://www.youtube.com/embed/pOX7LjrMaQY",
+        "trailer_url": "https://www.youtube.com/embed/xxxxxxx",
         "tags": ["數位"],
         "ribbon": "護 6+"
     },

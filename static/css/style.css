@@ -47,7 +47,7 @@ body {
 
 .booking-box {
   width: 340px;
-  background: #1E4A8F;  /* ← 回復威秀藍 */
+  background: #1E4A8F;
   padding: 20px;
   border-radius: 10px;
   color: white;
@@ -70,7 +70,7 @@ body {
 
 .btn-primary {
   flex: 1;
-  background: #0c3170; /* 深藍 */
+  background: #0c3170;
   color: white;
   border: none;
   padding: 10px;
