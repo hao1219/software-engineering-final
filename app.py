@@ -7,7 +7,7 @@ app = Flask(__name__)
 # 首頁
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", movies=MOVIES)
 
 
 # 4.1 會員系統
@@ -550,6 +550,7 @@ def booking_select():
     return render_template(
         "booking/select.html",
         theater=theater,
+        movies=MOVIES,
         movie=movie,
         date=date,
         time=time
@@ -588,4 +589,4 @@ def order_detail(order_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(debug=True, port=5000)

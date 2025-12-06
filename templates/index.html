@@ -90,8 +90,12 @@
             <span class="icon">🎬</span>
             <select id="q_movie">
               <option value="">請選擇影片</option>
-              <option value="A">電影 A</option>
-              <option value="B">電影 B</option>
+
+              {% for m in movies %}
+                {% if m.status == "now" %}
+                  <option value="{{ m.id }}">{{ m.title }}</option>
+                {% endif %}
+              {% endfor %}
             </select>
           </div>
 
