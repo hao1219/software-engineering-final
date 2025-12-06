@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}威秀影城重製版{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- 全站共用導覽列 -->
+  <header class="vs-navbar">
+    <div class="nav-inner">
+      <a href="{{ url_for('index') }}" class="nav-logo">
+        <img src="{{ url_for('static', filename='img/vieshow-logo.png') }}" alt="VIESHOW">
+      </a>
+      <nav class="nav-links">
+        <a href="{{ url_for('movie_list') }}">電影介紹</a>
+        <a href="{{ url_for('booking_select') }}">線上訂票</a>
+        <a href="{{ url_for('order_list') }}">訂票記錄</a>
+        <a href="{{ url_for('member_profile') }}">會員專區</a>
+        <a href="{{ url_for('login') }}">登入</a>
+        <a href="{{ url_for('register') }}">註冊</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- 全站 footer -->
+  <footer class="vs-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="{{ url_for('static', filename='img/cert.png') }}" alt="cert">
+        <span>
+          Copyright © 2016 威秀影城 VIESHOW Cinemas. All Rights Reserved.
+          ｜關於威秀｜人才招募｜電子發票｜隱私權政策｜網站地圖
+        </span>
+      </div>
+      <div class="footer-right">
+        V 105347635R10
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}會員資料 - 威秀影城{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>會員資料</h1>
+    <form>
+      <label>姓名
+        <input type="text" value="王小明">
+      </label>
+      <label>電子郵件
+        <input type="email" value="example@mail.com">
+      </label>
+      <label>手機號碼
+        <input type="tel" value="0912-345-678">
+      </label>
+      <label>生日
+        <input type="date" value="2000-01-01">
+      </label>
+      <button type="submit" class="auth-btn">儲存修改</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

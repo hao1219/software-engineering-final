@@ -1,0 +1,208 @@
+/* Banner */
+.hero-banner img {
+  display: block;
+  width: 100%;
+}
+
+/* 中段 */
+.main-section {
+  background: #ffffff;
+  padding: 40px 0;
+}
+
+.main-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 左側區域 */
+.left-area {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* 側邊灰色選單 */
+.side-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0 15px 0 0;
+}
+
+.side-menu li {
+  width: 110px;
+  padding: 12px 10px;
+  background: #e3e3e3;
+  color: #555;
+  font-size: 14px;
+  border-bottom: 1px solid #d0d0d0;
+  cursor: pointer;
+}
+
+.side-menu li.active {
+  background: #b5b5b5;
+  font-weight: 600;
+}
+
+/* 藍色快速訂票框 */
+.booking-panel {
+  width: 420px;
+  background: #2f63b8;
+  border-radius: 18px;
+  padding: 20px 28px 24px;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 18px;
+}
+
+.booking-header .title-right {
+  opacity: 0.85;
+}
+
+.booking-fields .field {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  padding: 0 10px;
+}
+
+.field .icon {
+  width: 26px;
+  text-align: center;
+  font-size: 16px;
+  color: #2f63b8;
+}
+
+.field select,
+.field input {
+  border: none;
+  outline: none;
+  flex: 1;
+  padding: 10px 6px;
+  border-radius: 6px;
+  font-size: 14px;
+  background: transparent;
+}
+
+.booking-buttons {
+  margin-top: 15px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn-book,
+.btn-seat {
+  flex: 1;
+  border: none;
+  padding: 10px 0;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-book {
+  background: #3f82df;
+  color: #fff;
+}
+
+.btn-seat {
+  background: #ffffff;
+  color: #2f63b8;
+}
+
+/* 右側最新公告 */
+.right-area {
+  flex: 1;
+  margin-left: 60px;
+}
+
+.news-header {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.news-title {
+  font-size: 22px;
+  color: #2f63b8;
+  margin-right: 6px;
+}
+
+.news-more {
+  font-size: 14px;
+  color: #999;
+}
+
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.news-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.news-date {
+  display: inline-block;
+  min-width: 100px;
+  padding: 6px 8px;
+  margin-right: 10px;
+  background: #2f63b8;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  border-radius: 2px;
+}
+
+.news-text {
+  color: #333;
+}
+
+/* 下方橫幅廣告 */
+.ad-strip {
+  background: #f2f2f2;
+  padding: 18px 0;
+}
+
+.ad-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.ad-track {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ad-track img {
+  flex: 1;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.ad-arrow {
+  border: none;
+  background: transparent;
+  font-size: 32px;
+  color: #999;
+  cursor: pointer;
+  padding: 0 12px;
+}

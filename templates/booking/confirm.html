@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}線上訂票 - 確認訂票資訊{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+  <h1>線上訂票 - 確認訂票資訊</h1>
+
+  <div class="confirm-box">
+    <p><strong>電影名稱：</strong>電影名稱A</p>
+    <p><strong>影城：</strong>台北信義威秀</p>
+    <p><strong>場次：</strong>2025/12/25（五） 19:30</p>
+    <p><strong>座位：</strong>G10, G11</p>
+    <p><strong>票種：</strong>全票 x2</p>
+    <p><strong>餐飲：</strong>爆米花套餐 x1</p>
+    <p><strong>總金額：</strong>$750</p>
+  </div>
+
+  <div class="booking-summary">
+    <a href="{{ url_for('order_list') }}" class="booking-next-btn">確認送出訂票</a>
+  </div>
+</section>
+{% endblock %}

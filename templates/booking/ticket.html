@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}線上訂票 - 票種與餐飲{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+  <h1>線上訂票 - 票種與餐飲</h1>
+
+  <div class="ticket-grid">
+    <div class="ticket-item">
+      <h3>全票</h3>
+      <p>$300</p>
+      <div class="counter">
+        <button>-</button>
+        <span>0</span>
+        <button>+</button>
+      </div>
+    </div>
+    <div class="ticket-item">
+      <h3>學生票</h3>
+      <p>$260</p>
+      <div class="counter">
+        <button>-</button>
+        <span>0</span>
+        <button>+</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>餐飲</h2>
+  <div class="ticket-grid">
+    <div class="ticket-item">
+      <h3>爆米花 + 飲料</h3>
+      <p>$150</p>
+      <div class="counter">
+        <button>-</button>
+        <span>0</span>
+        <button>+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-summary">
+    <p>總金額：<span id="total-price">$0</span></p>
+    <a href="{{ url_for('booking_seat') }}" class="booking-next-btn">下一步：選擇座位</a>
+  </div>
+</section>
+{% endblock %}

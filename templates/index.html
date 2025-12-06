@@ -1,79 +1,124 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <title>威秀影城重製版</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-<!-- 🔵 NAVBAR 導覽列 -->
-<header class="navbar">
-  <div class="logo">
-    <img src="{{ url_for('static', filename='img/vieshow-logo.png') }}" alt="logo">
-  </div>
-  <nav>
-    <a href="#">影城介紹</a>
-    <a href="#">電影介紹</a>
-    <a href="#">映演品牌</a>
-    <a href="#">餐飲與商品</a>
-    <a href="#">活動公告</a>
-    <a href="#">業務專區</a>
-    <a href="#">娛樂購物</a>
-    <a href="#">會員專區</a>
-  </nav>
-</header>
+{% block title %}威秀影城首頁{% endblock %}
 
-<!-- 🎤 主視覺 Banner區 -->
-<section class="banner">
-  <img src="{{ url_for('static', filename='img/banner.jpg') }}" class="banner-img" alt="banner">
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- 頂部大 Banner -->
+<section class="hero-banner">
+  <img src="{{ url_for('static', filename='img/banner.jpg') }}" alt="banner">
 </section>
 
-<!-- 🟦 快速訂票區 -->
-<section class="booking">
-  <div class="booking-box">
-    <h2>快速訂票</h2>
+<!-- 中段：快速訂票 + 最新公告 -->
+<section class="main-section">
+  <div class="main-inner">
 
-    <select>
-      <option>請選擇影城</option>
-      <option>台北京站威秀</option>
-      <option>台北信義威秀</option>
-    </select>
+    <!-- 左邊：側邊灰色選單 + 藍色快速訂票框 -->
+    <div class="left-area">
 
-    <select>
-      <option>請選擇影片</option>
-      <option>電影 A</option>
-      <option>電影 B</option>
-    </select>
+      <!-- 側邊灰色選單 -->
+      <ul class="side-menu">
+        <li class="active">線上訂票</li>
+        <li>售票公告</li>
+        <li>入場須知</li>
+        <li>場次查詢</li>
+      </ul>
 
-    <input type="date">
-    <select>
-      <option>請選擇場次</option>
-    </select>
+      <!-- 藍色快速訂票框 -->
+      <div class="booking-panel">
+        <div class="booking-header">
+          <span class="title-left">快速訂票</span>
+          <span class="title-right">快搜空位</span>
+        </div>
 
-    <div class="booking-btns">
-      <button class="btn-primary">前往訂票</button>
-      <button class="btn-secondary">查看座位</button>
+        <div class="booking-fields">
+          <div class="field">
+            <span class="icon">📍</span>
+            <select>
+              <option>請選擇影城</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="icon">🎬</span>
+            <select>
+              <option>請選擇影片</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="icon">📅</span>
+            <input type="date">
+          </div>
+          <div class="field">
+            <span class="icon">🕒</span>
+            <select>
+              <option>請選擇場次</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="booking-buttons">
+          <button class="btn-book">前往訂票</button>
+          <button class="btn-seat">查看座位</button>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <!-- 最新公告 -->
-  <div class="news">
-    <h2>最新公告</h2>
-    <ul>
-      <li><span>2025/12/02</span> 會員生日禮權益調整公告</li>
-      <li><span>2025/10/30</span> 凡爾賽勇卡套召回公告</li>
-      <li><span>2023/03/27</span> 反詐騙公告</li>
-      <li><span>2021/10/28</span> 系統例行維護公告</li>
-      <li><span>2020/12/25</span> 退費服務異動公告</li>
-    </ul>
+    <!-- 右邊：最新公告 -->
+    <div class="right-area">
+      <div class="news-header">
+        <span class="news-title">最新公告</span>
+        <span class="news-more">/ MORE</span>
+      </div>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">2025/12/02</span>
+          <span class="news-text">會員生日禮權益調整公告</span>
+        </li>
+        <li>
+          <span class="news-date">2025/10/30</span>
+          <span class="news-text">【冨岡義勇卡套召回公告】</span>
+        </li>
+        <li>
+          <span class="news-date">2023/03/27</span>
+          <span class="news-text">【鄭重提醒】反詐騙公告</span>
+        </li>
+        <li>
+          <span class="news-date">2021/10/28</span>
+          <span class="news-text">會員系統例行維護公告</span>
+        </li>
+        <li>
+          <span class="news-date">2020/12/25</span>
+          <span class="news-text">退費服務異動公告</span>
+        </li>
+        <li>
+          <span class="news-date">2018/04/30</span>
+          <span class="news-text">提醒您：影廳內、電影正片（含片尾），均禁止拍照、錄音、錄影</span>
+        </li>
+        <li>
+          <span class="news-date">2016/09/01</span>
+          <span class="news-text">銀行優惠票種．購票說明</span>
+        </li>
+      </ul>
+    </div>
+
   </div>
 </section>
 
-<!-- ⚪ Footer -->
-<footer class="footer">
-  <p>© 2025 威秀影城 VIESHOW Cinemas. All Rights Reserved.</p>
-</footer>
+<!-- 下方橫幅廣告條 -->
+<section class="ad-strip">
+  <div class="ad-inner">
+    <button class="ad-arrow ad-arrow-left">‹</button>
+    <div class="ad-track">
+      <img src="{{ url_for('static', filename='img/ad1.jpg') }}" alt="ad1">
+      <img src="{{ url_for('static', filename='img/ad2.jpg') }}" alt="ad2">
+      <img src="{{ url_for('static', filename='img/ad3.jpg') }}" alt="ad3">
+    </div>
+    <button class="ad-arrow ad-arrow-right">›</button>
+  </div>
+</section>
 
-</body>
-</html>
+{% endblock %}

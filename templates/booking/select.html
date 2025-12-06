@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}線上訂票 - 選擇場次{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+  <h1>線上訂票 - 選擇場次</h1>
+  <form class="booking-form">
+    <label>影城
+      <select>
+        <option>請選擇影城</option>
+      </select>
+    </label>
+    <label>電影
+      <select>
+        <option>請選擇電影</option>
+      </select>
+    </label>
+    <label>日期
+      <input type="date">
+    </label>
+    <label>場次
+      <select>
+        <option>請選擇場次</option>
+      </select>
+    </label>
+    <a href="{{ url_for('booking_ticket') }}" class="booking-next-btn">下一步：選擇票種 / 餐飲</a>
+  </form>
+</section>
+{% endblock %}

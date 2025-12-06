@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}線上訂票 - 付款方式{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+  <h1>線上訂票 - 付款方式及須知</h1>
+  <form class="booking-form">
+    <label class="radio-row">
+      <input type="radio" name="pay" checked>
+      <span>信用卡付款</span>
+    </label>
+    <label class="radio-row">
+      <input type="radio" name="pay">
+      <span>現場取票付款</span>
+    </label>
+    <label class="radio-row">
+      <input type="radio" name="pay">
+      <span>電子票券（E-Ticket）</span>
+    </label>
+
+    <div class="notice-box">
+      <h3>付款須知</h3>
+      <p>本系統僅為課程作業示意，不進行實際金流交易。</p>
+    </div>
+
+    <a href="{{ url_for('booking_confirm') }}" class="booking-next-btn">下一步：確認訂票資訊</a>
+  </form>
+</section>
+{% endblock %}
