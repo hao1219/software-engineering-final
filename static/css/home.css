@@ -214,3 +214,27 @@
   cursor: pointer;
   padding: 0 12px;
 }
+
+/* Banner 容器 */
+.hero-banner {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 圖片本身 */
+.hero-banner img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hero-banner {
+  max-height: 380px;   /* 你要多高自己改 */
+  overflow: hidden;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 380px;       /* 一樣高度 */
+  object-fit: cover;   /* 保持比例，不會變形 */
+}

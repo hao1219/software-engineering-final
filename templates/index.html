@@ -10,8 +10,36 @@
 
 <!-- 頂部大 Banner -->
 <section class="hero-banner">
-  <img src="{{ url_for('static', filename='img/banner.jpg') }}" alt="banner">
+  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{{ url_for('static', filename='img/banner1.jpg') }}" class="d-block w-100">
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='img/banner2.jpg') }}" class="d-block w-100">
+      </div>
+      <div class="carousel-item">
+        <img src="{{ url_for('static', filename='img/banner3.jpg') }}" class="d-block w-100">
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+  </div>
 </section>
+
 
 <!-- 中段：快速訂票 + 最新公告 -->
 <section class="main-section">
