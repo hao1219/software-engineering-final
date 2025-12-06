@@ -1,0 +1,39 @@
+.theater-section {
+    padding: 40px;
+}
+
+.theater-title {
+    font-size: 32px;
+    margin-bottom: 28px;
+}
+
+.theater-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.theater-card {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f5f7fa;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.theater-card img {
+    width: 260px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.info h2 {
+    margin-bottom: 10px;
+    color: #1d3b70;
+}
+
+.info p {
+    margin: 6px 0;
+    font-size: 16px;
+}
