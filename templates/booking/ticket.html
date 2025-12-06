@@ -78,15 +78,108 @@
 
     <!-- 餐飲 -->
     <h2>餐飲</h2>
+
+    <!-- 傳統套餐 -->
     <div class="item-box">
-      <h3>爆米花 + 飲料</h3>
+      <h3>傳統套餐 : 爆米花 + 中/大杯飲料</h3>
       <p>$150</p>
+
+      <!-- 爆米花大小 -->
+      <label>爆米花：</label>
+      <select id="popcorn-small-size">
+        <option value="small">小份</option>
+        <option value="large">大份 (+$20)</option>
+      </select>
+
+      <!-- 飲料種類 -->
+      <label>飲料：</label>
+      <select id="drink-small-type">
+        <option value="cola">可樂</option>
+        <option value="sprite">雪碧</option>
+        <option value="tea">檸檬紅茶</option>
+      </select>
+
+      <!-- 飲料大小 -->
+      <label>飲料容量：</label>
+      <select id="drink-small-size">
+        <option value="medium">中杯</option>
+        <option value="large">大杯 (+$10)</option>
+      </select>
+
       <div class="count-box">
         <button type="button" class="btn-count" onclick="changeCount('combo', -1)">−</button>
         <span id="combo-count" class="count-number">0</span>
         <button type="button" class="btn-count" onclick="changeCount('combo', 1)">+</button>
       </div>
     </div>
+
+
+
+    <!--普通套餐 -->
+    <div class="item-box">
+      <h3>普通套餐 : 爆米花 + 中杯飲料</h3>
+      <p>$180</p>
+
+      <!-- 爆米花大小 -->
+      <label>爆米花：</label>
+      <select id="popcorn-normal-size">
+        <option value="small">小份</option>
+        <option value="large">大份 (+$20)</option>
+      </select>
+
+      <!-- 飲料種類 -->
+      <label>飲料：</label>
+      <select id="drink-normal-type">
+        <option value="cola">可樂</option>
+        <option value="sprite">雪碧</option>
+        <option value="tea">檸檬紅茶</option>
+      </select>
+
+      <div class="count-box">
+        <button type="button" class="btn-count" onclick="changeCount('drink', -1)">−</button>
+        <span id="drink-count" class="count-number">0</span>
+        <button type="button" class="btn-count" onclick="changeCount('drink', 1)">+</button>
+      </div>
+    </div>
+
+
+
+    <!-- 豪華套餐 -->
+    <div class="item-box">
+      <h3>豪華熱狗套餐（大份熱狗 + 爆米花 + 中杯飲料）</h3>
+      <p>$220</p>
+
+      <label>飲料：</label>
+      <select id="drink-hotdog-type">
+        <option value="cola">可樂</option>
+        <option value="sprite">雪碧</option>
+        <option value="tea">檸檬紅茶</option>
+      </select>
+
+      <div class="count-box">
+        <button type="button" class="btn-count" onclick="changeCount('hotdog', -1)">−</button>
+        <span id="hotdog-count" class="count-number">0</span>
+        <button type="button" class="btn-count" onclick="changeCount('hotdog', 1)">+</button>
+      </div>
+    </div>
+
+
+
+    <!-- 隱藏欄位（送到後端） -->
+    <input type="hidden" name="combo" id="combo-input" value="0">
+    <input type="hidden" name="drink" id="drink-input" value="0">
+    <input type="hidden" name="hotdog" id="hotdog-input" value="0">
+
+    <!-- 爆米花/飲料選項（送到後端） -->
+    <input type="hidden" name="popcorn_small" id="popcorn-small-input">
+    <input type="hidden" name="drink_small_type" id="drink-small-type-input">
+    <input type="hidden" name="drink_small_size" id="drink-small-size-input">
+
+    <input type="hidden" name="popcorn_normal" id="popcorn-normal-input">
+    <input type="hidden" name="drink_normal_type" id="drink-normal-type-input">
+
+    <input type="hidden" name="drink_hotdog_type" id="drink-hotdog-type-input">
+
 
     <!-- 總金額 -->
     <p class="total-price">總金額：$<span id="total">0</span></p>
@@ -106,41 +199,93 @@
 
 <script>
   // 價格定義
-  const prices = {
+  const basePrices = {
     adult: 300,
     student: 260,
-    combo: 150
+    combo: 150,     // 小套餐
+    drink: 180,     // 普通套餐
+    hotdog: 220     // 豪華套餐
   };
 
-  // 計數變數
+  const extraPrices = {
+    popcornLarge: 20,
+    drinkLarge: 10
+  };
+
   const counts = {
     adult: 0,
     student: 0,
-    combo: 0
+    combo: 0,
+    drink: 0,
+    hotdog: 0
   };
 
   function changeCount(type, value) {
-    counts[type] = Math.max(0, counts[type] + value); // 不可小於 0
+    counts[type] = Math.max(0, counts[type] + value);
 
-    // 更新畫面文字
     document.getElementById(`${type}-count`).textContent = counts[type];
-
-    // 更新隱藏欄位（送往下一頁用）
     document.getElementById(`${type}-input`).value = counts[type];
 
+    saveSelections();
     updateTotal();
   }
 
+  // 儲存飲料與爆米花選項
+  function saveSelections() {
+
+    // 小套餐
+    document.getElementById("popcorn-small-input").value =
+      document.getElementById("popcorn-small-size").value;
+
+    document.getElementById("drink-small-type-input").value =
+      document.getElementById("drink-small-type").value;
+
+    document.getElementById("drink-small-size-input").value =
+      document.getElementById("drink-small-size").value;
+
+
+    // 普通套餐
+    document.getElementById("popcorn-normal-input").value =
+      document.getElementById("popcorn-normal-size").value;
+
+    document.getElementById("drink-normal-type-input").value =
+      document.getElementById("drink-normal-type").value;
+
+
+    // 豪華套餐
+    document.getElementById("drink-hotdog-type-input").value =
+      document.getElementById("drink-hotdog-type").value;
+  }
+
+
   // 計算總金額
   function updateTotal() {
-    const total =
-      counts.adult * prices.adult +
-      counts.student * prices.student +
-      counts.combo * prices.combo;
+    let total = 0;
+
+    // 基本套餐計算
+    for (const type in counts) {
+      total += counts[type] * basePrices[type];
+    }
+
+    // 傳統套餐額外費用
+    if (counts.combo > 0) {
+      if (document.getElementById("popcorn-small-size").value === "large") {
+        total += extraPrices.popcornLarge * counts.combo;
+      }
+      if (document.getElementById("drink-small-size").value === "large") {
+        total += extraPrices.drinkLarge * counts.combo;
+      }
+    }
+
+    // 普通套餐額外爆米花費用
+    if (counts.drink > 0) {
+      if (document.getElementById("popcorn-normal-size").value === "large") {
+        total += extraPrices.popcornLarge * counts.drink;
+      }
+    }
 
     document.getElementById("total").textContent = total;
     document.getElementById("total-input").value = total;
   }
 </script>
-
 {% endblock %}
