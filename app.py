@@ -35,25 +35,25 @@ def member_profile():
 def theater():
     theaters = [
         {
-            "name": "台北信義威秀影城",
+            "name": "台北信義威力影城",
             "img": "theater_xinyi.jpg",
             "address": "台北市信義區松壽路20號",
             "tel": "(02) 8780-5566"
         },
         {
-            "name": "台北京站威秀影城",
+            "name": "台北京站威力影城",
             "img": "theater_qsquare.jpg",
             "address": "台北市大同區市民大道一段209號5樓",
             "tel": "(02) 2552-5511"
         },
         {
-            "name": "台北南港 LaLaport 威秀影城",
+            "name": "台北南港 LaLaport 威力影城",
             "img": "theater_nangang.jpg",
             "address": "台北市南港區經貿二路131號5樓",
             "tel": "(02) 2785-1688"
         },
         {
-            "name": "台北西門威秀影城",
+            "name": "台北西門威力影城",
             "img": "theater_ximen.jpg",
             "address": "台北市萬華區漢中街52號8樓",
             "tel": "(02) 2312-3232"
