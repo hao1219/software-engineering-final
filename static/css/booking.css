@@ -10,7 +10,7 @@
 .booking-section h1 {
   margin-top: 0;
   margin-bottom: 16px;
-  color:  #5478dc;
+  color: #5478dc;          /* 標題藍色 */
 }
 
 .booking-form label {
@@ -33,7 +33,7 @@
   display: inline-block;
   margin-top: 16px;
   padding: 10px 16px;
-  background:  #5478dc;
+  background: #5478dc;     /* 按鈕藍色 */
   color: #fff;
   border-radius: 4px;
 }
@@ -68,7 +68,7 @@
   height: 26px;
   border-radius: 50%;
   border: none;
-  background:  #ef9e12;
+  background: #5478dc;     /* ← 原本是 #ef9e12（橘黃），改成藍色 */
   color: #fff;
   cursor: pointer;
 }
