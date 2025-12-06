@@ -72,11 +72,48 @@
             <span class="icon">📍</span>
             <select id="q_theater">
               <option value="">請選擇影城</option>
-              <option>台北信義威力影城</option>
-              <option>台北京站威力影城</option>
-              <option>台北南港 LaLaport 威力影城</option>
-              <option>台北西門威力影城</option>
-            </select>
+
+              <!-- 雙北 -->
+        <optgroup label="雙北">
+          <option {% if theater == "台北信義威力影城" %}selected{% endif %}>台北信義威力影城</option>
+          <option {% if theater == "台北京站威力影城" %}selected{% endif %}>台北京站威力影城</option>
+          <option {% if theater == "台北南港 LaLaport 威力影城" %}selected{% endif %}>台北南港 LaLaport 威力影城</option>
+          <option {% if theater == "台北西門威力影城" %}selected{% endif %}>台北西門威力影城</option>
+          <option {% if theater == "新北裕隆威力影城" %}selected{% endif %}>新北裕隆威力影城</option>
+          <option {% if theater == "新北板橋大遠百威力影城" %}selected{% endif %}>新北板橋大遠百威力影城</option>
+          <option {% if theater == "新北林口 MITSUI OUTLET PARK 威力影城" %}selected{% endif %}>新北林口 MITSUI OUTLET PARK 威力影城</option>
+          <option {% if theater == "中和環球威力影城" %}selected{% endif %}>中和環球威力影城</option>
+        </optgroup>
+
+        <!-- 桃竹苗 -->
+        <optgroup label="桃竹苗">
+          <option {% if theater == "桃園統領威力影城" %}selected{% endif %}>桃園統領威力影城</option>
+          <option {% if theater == "桃園桃知道威力影城" %}selected{% endif %}>桃園桃知道威力影城</option>
+          <option {% if theater == "新竹大遠百威力影城" %}selected{% endif %}>新竹大遠百威力影城</option>
+          <option {% if theater == "新竹巨城威力影城" %}selected{% endif %}>新竹巨城威力影城</option>
+          <option {% if theater == "頭份尚順威力影城" %}selected{% endif %}>頭份尚順威力影城</option>
+        </optgroup>
+
+        <!-- 中部 -->
+        <optgroup label="中部">
+          <option {% if theater == "台中大遠百威力影城" %}selected{% endif %}>台中大遠百威力影城</option>
+          <option {% if theater == "台中大魯閣新時代威力影城" %}selected{% endif %}>台中大魯閣新時代威力影城</option>
+        </optgroup>
+
+        <!-- 南部 -->
+        <optgroup label="南部">
+          <option {% if theater == "台南大遠百威力影城" %}selected{% endif %}>台南大遠百威力影城</option>
+          <option {% if theater == "台南 FOCUS 威力影城" %}selected{% endif %}>台南 FOCUS 威力影城</option>
+          <option {% if theater == "台南南紡威力影城" %}selected{% endif %}>台南南紡威力影城</option>
+          <option {% if theater == "高雄大遠百威力影城" %}selected{% endif %}>高雄大遠百威力影城</option>
+        </optgroup>
+
+        <!-- 東部 -->
+        <optgroup label="東部">
+          <option {% if theater == "花蓮新天堂樂園 威力影城" %}selected{% endif %}>花蓮新天堂樂園 威力影城</option>
+        </optgroup>
+      </select>
+
           </div>
 
           <!-- 日期 -->
