@@ -13,11 +13,13 @@
   <div class="theater-list">
     {% for t in theaters %}
     <div class="theater-card">
-      <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
-      <div class="info">
-        <h2>{{ t.name }}</h2>
-        <p>{{ t.address }}</p>
-        <p>{{ t.tel }}</p>
+      <div class="theater-img">
+        <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
+      </div>
+      <div class="theater-info">
+        <h2 class="theater-name">{{ t.name }}</h2>
+        <p class="theater-address">影城地址：{{ t.address }}</p>
+        <p class="theater-tel">服務專線：{{ t.tel }}</p>
       </div>
     </div>
     {% endfor %}
