@@ -1,66 +1,48 @@
-/* 整體區塊 */
-.theater-section {
+.theater-wrap {
   max-width: 1200px;
-  margin: 30px auto 40px;
+  margin: 40px auto;
   padding: 0 20px;
 }
 
-.theater-title {
-  font-size: 28px;
+/* 區域標題 */
+.area-title {
   color: #1E4A8F;
-  margin-bottom: 20px;
+  font-size: 28px;
+  margin: 40px 0 20px;
+  font-weight: 700;
 }
 
-/* 卡片列表：兩欄排版 */
-.theater-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
+/* 雙欄排版 */
+.theater-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 20px;
+  margin-bottom: 50px;
 }
 
-/* 單張影城卡片（左圖右文） */
+/* 單一影城卡片 */
 .theater-card {
   display: flex;
-  flex: 1 1 calc(50% - 24px);  /* 兩欄 */
-  background: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  gap: 18px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
 }
 
-/* 圖片區 */
-.theater-img {
-  flex: 0 0 45%;
-}
-
-.theater-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.theater-card img {
+  width: 280px;
+  height: 170px;
   object-fit: cover;
+  border-radius: 6px;
 }
 
-/* 文字區 */
-.theater-info {
-  flex: 1;
-  padding: 14px 18px;
+.info h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
+  font-weight: 600;
 }
 
-.theater-name {
-  font-size: 18px;
-  margin: 0 0 8px;
-}
-
-.theater-address,
-.theater-tel {
-  margin: 0 0 4px;
+.addr, .tel {
   font-size: 14px;
   color: #333;
-}
-
-/* 縮小螢幕（手機）時改成一欄 */
-@media (max-width: 768px) {
-  .theater-card {
-    flex: 1 1 100%;
-  }
+  line-height: 1.6;
 }
