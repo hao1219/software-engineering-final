@@ -29,7 +29,7 @@
       <li><a href="#">入場須知</a></li>
       <li><a href="#">場次查詢</a></li>
     </ul>
-    
+
       <!-- 藍色快速訂票框 -->
       <div class="booking-panel">
         <div class="booking-header">
@@ -82,7 +82,7 @@
 
         <div class="booking-buttons">
           <button class="btn-book" onclick="goBooking()">前往訂票</button>
-          <button class="btn-seat">查看座位</button>
+          <button class="btn-seat" onclick="goSeat()">查看座位</button>
         </div>
       </div>
     </div>
@@ -150,6 +150,23 @@ function goBooking() {
 
   const url =
     `/booking/select?theater=${encodeURIComponent(theater)}&movie=${encodeURIComponent(movie)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}`;
+
+  window.location.href = url;
+}
+
+function goSeat() {
+  const theater = document.getElementById("q_theater").value;
+  const movie = document.getElementById("q_movie").value;
+  const date = document.getElementById("q_date").value;
+  const time = document.getElementById("q_time").value;
+
+  if (!theater || !movie || !date || !time) {
+    alert("請先完成影城 / 電影 / 日期 / 場次的選擇！");
+    return;
+  }
+
+  const url =
+    `/booking/seat?theater=${encodeURIComponent(theater)}&movie=${encodeURIComponent(movie)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}`;
 
   window.location.href = url;
 }

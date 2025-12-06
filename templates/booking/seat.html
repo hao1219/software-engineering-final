@@ -4,6 +4,46 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
+<style>
+  /* 座位顏色 & 狀態 */
+  .seat { 
+    width: 32px;
+    height: 32px;
+    margin: 4px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+  }
+
+  .seat.selected {
+    background: #4a90e2;
+    color: white;
+  }
+
+  .seat-row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .seat-screen {
+    text-align: center;
+    padding: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .selected-count {
+    font-weight: bold;
+    color: #007bff;
+  }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -11,20 +51,66 @@
   <h1>線上訂票 - 選擇座位</h1>
   <p>點擊座位即可選取 / 取消選取。</p>
 
+  <!-- 螢幕 -->
   <div class="seat-screen">螢幕</div>
-  <div class="seat-grid">
+
+  <!-- 座位區 -->
+  <div id="seatGrid">
     {% for row in range(1, 7) %}
-      <div class="seat-row">
-        {% for col in range(1, 11) %}
-          <div class="seat">A</div>
-        {% endfor %}
-      </div>
+    <div class="seat-row">
+      {% for col in range(1, 11) %}
+      <div class="seat" data-seat="{{ row }}-{{ col }}">A</div>
+      {% endfor %}
+    </div>
     {% endfor %}
   </div>
 
+  <!-- 底部資訊 -->
   <div class="booking-summary">
-    <p>已選座位：0 個</p>
-    <a href="{{ url_for('booking_payment') }}" class="booking-next-btn">下一步：付款方式</a>
+    <p>已選座位：<span id="seatCount">0</span> 個</p>
+    <a id="nextBtn" href="#" class="booking-next-btn" style="pointer-events:none; opacity:0.5;">
+      下一步：付款方式
+    </a>
   </div>
 </section>
+
+<script>
+  let selectedSeats = new Set();
+
+  // 取得所有座位
+  const seats = document.querySelectorAll(".seat");
+  const seatCountText = document.getElementById("seatCount");
+  const nextBtn = document.getElementById("nextBtn");
+
+  seats.forEach(seat => {
+    seat.addEventListener("click", () => {
+      const seatId = seat.dataset.seat;
+
+      if (seat.classList.contains("selected")) {
+        seat.classList.remove("selected");
+        selectedSeats.delete(seatId);
+      } else {
+        seat.classList.add("selected");
+        selectedSeats.add(seatId);
+      }
+
+      seatCountText.textContent = selectedSeats.size;
+
+      // 若有選座位才放行下一步
+      if (selectedSeats.size > 0) {
+        nextBtn.style.pointerEvents = "auto";
+        nextBtn.style.opacity = "1";
+      } else {
+        nextBtn.style.pointerEvents = "none";
+        nextBtn.style.opacity = "0.5";
+      }
+
+      // 將選的座位帶到付款頁面 (GET)
+      const params = new URLSearchParams(window.location.search);
+      params.set("seats", Array.from(selectedSeats).join(","));
+      nextBtn.href = `/booking/payment?${params.toString()}`;
+    });
+  });
+</script>
+
 {% endblock %}
