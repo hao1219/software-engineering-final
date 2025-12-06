@@ -1,4 +1,5 @@
 from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -76,7 +77,18 @@ def movie_detail(movie_id):
 # 4.3 訂票系統
 @app.route("/booking/select")
 def booking_select():
-    return render_template("booking/select.html")
+    theater = request.args.get("theater", "")
+    movie = request.args.get("movie", "")
+    date = request.args.get("date", "")
+    time = request.args.get("time", "")
+
+    return render_template(
+        "booking/select.html",
+        theater=theater,
+        movie=movie,
+        date=date,
+        time=time
+    )
 
 
 @app.route("/booking/ticket")

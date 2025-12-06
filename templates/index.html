@@ -36,32 +36,50 @@
         </div>
 
         <div class="booking-fields">
+
+          <!-- 影城 -->
           <div class="field">
             <span class="icon">📍</span>
-            <select>
-              <option>請選擇影城</option>
+            <select id="q_theater">
+              <option value="">請選擇影城</option>
+              <option>台北信義威秀影城</option>
+              <option>台北京站威秀影城</option>
+              <option>台北南港 LaLaport 威秀影城</option>
+              <option>台北西門威秀影城</option>
             </select>
           </div>
-          <div class="field">
-            <span class="icon">🎬</span>
-            <select>
-              <option>請選擇影片</option>
-            </select>
-          </div>
+
+          <!-- 日期 -->
           <div class="field">
             <span class="icon">📅</span>
-            <input type="date">
+            <input type="date" id="q_date">
           </div>
+
+          <!-- 電影 -->
           <div class="field">
-            <span class="icon">🕒</span>
-            <select>
-              <option>請選擇場次</option>
+            <span class="icon">🎬</span>
+            <select id="q_movie">
+              <option value="">請選擇影片</option>
+              <option value="A">電影 A</option>
+              <option value="B">電影 B</option>
             </select>
           </div>
+
+          <!-- 場次 -->
+          <div class="field">
+            <span class="icon">🕒</span>
+            <select id="q_time">
+              <option value="">請選擇場次</option>
+              <option>12:30</option>
+              <option>15:00</option>
+              <option>18:00</option>
+            </select>
+          </div>
+
         </div>
 
         <div class="booking-buttons">
-          <button class="btn-book">前往訂票</button>
+          <button class="btn-book" onclick="goBooking()">前往訂票</button>
           <button class="btn-seat">查看座位</button>
         </div>
       </div>
@@ -120,5 +138,19 @@
     <button class="ad-arrow ad-arrow-right">›</button>
   </div>
 </section>
+
+<script>
+function goBooking() {
+  const theater = document.getElementById("q_theater").value;
+  const movie = document.getElementById("q_movie").value;
+  const date = document.getElementById("q_date").value;
+  const time = document.getElementById("q_time").value;
+
+  const url =
+    `/booking/select?theater=${encodeURIComponent(theater)}&movie=${encodeURIComponent(movie)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}`;
+
+  window.location.href = url;
+}
+</script>
 
 {% endblock %}
