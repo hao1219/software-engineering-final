@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}編輯會員{% endblock %}
+
+{% block content %}
+<h1>編輯會員</h1>
+
+<form method="post">
+    <label>姓名
+        <input type="text" name="username" value="{{ member[1] }}">
+    </label>
+    <label>Email
+        <input type="email" name="email" value="{{ member[2] }}">
+    </label>
+    <label>手機
+        <input type="text" name="phone" value="{{ member[3] }}">
+    </label>
+    <button type="submit">更新</button>
+</form>
+{% endblock %}
