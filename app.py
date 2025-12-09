@@ -13,31 +13,41 @@ app.register_blueprint(db_api)
 init_db()
 
 
-# 首頁
+# ─── 首頁 ───
 @app.route("/")
 def index():
     return render_template("index.html")
 
 
-# 4.1 會員系統
-@app.route("/login")
-def login():
+# ─── 會員系統 ───
+@app.route("/login", methods=["GET"])
+def login_page():
     return render_template("auth/login.html")
 
 
-@app.route("/register")
-def register():
+@app.route("/register", methods=["GET"])
+def register_page():
     return render_template("auth/register.html")
 
 
-@app.route("/forgot")
-def forgot():
+@app.route("/forgot", methods=["GET"])
+def forgot_page():
     return render_template("auth/forgot_password.html")
 
 
-@app.route("/member")
+@app.route("/member/profile", methods=["GET"])
 def member_profile():
-    return render_template("member/profile.html")
+    # 如果沒有登入就導回登入頁
+    if "user" not in session:
+        return redirect(url_for("login_page"))
+    return render_template("member/profile.html", email=session["user"])
+
+
+# ─── 登出功能 ───
+@app.route("/logout")
+def logout():
+    session.pop("user", None)
+    return redirect(url_for("login_page"))
 
 # 影城介紹（Theater）
 @app.route("/theater")

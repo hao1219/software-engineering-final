@@ -11,7 +11,7 @@
   <div class="auth-card">
     <h1>加入會員</h1>
 
-    <!-- ✅ 註冊表單 -->
+    <!-- 註冊表單 -->
     <form id="registerForm">
 
       <label>姓名
@@ -44,19 +44,17 @@
   </div>
 </section>
 
-<!-- ✅ 串接註冊 API -->
 <script>
 document.getElementById("registerForm").addEventListener("submit", function(e){
   e.preventDefault();
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const phone = document.getElementById("phone").value;
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
   const agree = document.getElementById("agree").checked;
 
-  // ✅ 前端驗證
   if (password !== confirmPassword) {
     alert("兩次輸入的密碼不一致");
     return;
@@ -67,27 +65,15 @@ document.getElementById("registerForm").addEventListener("submit", function(e){
     return;
   }
 
-  // ✅ 呼叫後端註冊 API
   fetch("/api/register", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      username: email,   // ⚠️ 對應 database.py 的 username
-      password: password,
-      email: email
-      // name、phone 目前後端沒存，如要存我可以一起幫你補
-    })
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, phone, password })
   })
   .then(res => res.json())
   .then(data => {
     alert(data.message);
-
-    if (data.success) {
-      // ✅ 註冊成功 → 跳轉登入頁
-      window.location.href = "/login";
-    }
+    if(data.success) window.location.href = "/login";
   })
   .catch(err => {
     console.error("註冊錯誤:", err);
@@ -95,5 +81,4 @@ document.getElementById("registerForm").addEventListener("submit", function(e){
   });
 });
 </script>
-
 {% endblock %}

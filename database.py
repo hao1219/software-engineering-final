@@ -10,32 +10,33 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
-# ✅ 建立/升級會員資料表
+# 建立會員資料表
 def init_db():
-    if not os.path.exists(DB_NAME):
-        conn = get_db()
-        cursor = conn.cursor()
-        cursor.execute("""
-            CREATE TABLE members (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                email TEXT UNIQUE NOT NULL,
-                phone TEXT,
-                password TEXT NOT NULL
-            )
-        """)
-        conn.commit()
-        conn.close()
-        print("✅ 會員資料表建立完成")
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS members (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            phone TEXT,
+            password TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+    print("✅ 會員資料表建立完成或已存在")
 
 # 註冊 API
 @db_api.route("/api/register", methods=["POST"])
 def register():
     data = request.json
-    name = data.get("name")
-    email = data.get("email")
-    phone = data.get("phone")
-    password = data.get("password")
+    print("收到的 JSON:", data)  # ✅ debug 用
+
+    name = (data.get("name") or "").strip()
+    email = (data.get("email") or "").strip()
+    phone = (data.get("phone") or "").strip()
+    password = (data.get("password") or "").strip()
 
     if not name or not email or not password:
         return jsonify({"success": False, "message": "姓名、Email、密碼不能為空"}), 400
@@ -57,8 +58,8 @@ def register():
 @db_api.route("/api/login", methods=["POST"])
 def login():
     data = request.json
-    email = data.get("email")
-    password = data.get("password")
+    email = (data.get("email") or "").strip()
+    password = (data.get("password") or "").strip()
 
     conn = get_db()
     cursor = conn.cursor()
