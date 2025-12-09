@@ -1,8 +1,14 @@
 from flask import Flask, render_template
 from flask import Flask, render_template, request
 
-app = Flask(__name__)
+from flask import Flask, render_template, request, redirect, url_for, session
+import database  # ← 你剛寫的 database.py
 
+app = Flask(__name__)
+app.secret_key = "yoursecret"
+
+# 啟動伺服器時建立資料庫
+database.init_db()
 
 # 首頁
 @app.route("/")
@@ -16,10 +22,33 @@ def login():
     return render_template("auth/login.html")
 
 
-@app.route("/register")
+# ================================
+# 註冊
+# ================================
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return render_template("auth/register.html")
+    if request.method == "POST":
 
+        username = request.form.get("username")
+        email = request.form.get("email")
+        phone = request.form.get("phone")
+        password = request.form.get("password")
+        confirm_password = request.form.get("confirm_password")
+
+        # 密碼不一致
+        if password != confirm_password:
+            return render_template("auth/register.html", error="兩次密碼不相同")
+
+        # 儲存到資料庫
+        success = database.register_user(username, email, password)
+
+        if not success:
+            return render_template("auth/register.html", error="此 Email 或帳號已存在")
+
+        # 註冊成功 → 導回首頁
+        return redirect(url_for("index"))
+
+    return render_template("auth/register.html")
 
 @app.route("/forgot")
 def forgot():
