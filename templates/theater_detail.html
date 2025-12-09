@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ theater.name }} - 影城介紹{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/theater.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="theater-detail">
+
+  <!-- 上方大圖 -->
+  <div class="theater-banner">
+    <img src="{{ url_for('static', filename='img/' + theater.banner) }}" alt="{{ theater.name }}">
+  </div>
+
+  <!-- 影城標題 + 右側快速切換 -->
+  <div class="theater-header">
+    <div class="breadcrumb">
+      首頁 ＞ 影城介紹 ＞ <span>{{ theater.name }}</span>
+    </div>
+
+    <div class="theater-title-row">
+      <h1>{{ theater.name }}</h1>
+
+      <!-- 右邊：快速切換影城 -->
+      <div class="theater-switch">
+        <label>快速切換影城</label>
+        <select onchange="if(this.value) window.location.href=this.value;">
+          {% set areas = ['雙北', '桃竹苗', '中部', '南部', '東部'] %}
+          {% for area in areas %}
+          <optgroup label="【{{ area }}】">
+            {% for t in theaters if t.area == area %}
+            <option value="{{ url_for('theater_detail', theater_id=t.id) }}"
+                    {% if t.id == theater.id %}selected{% endif %}>
+              {{ t.name }}
+            </option>
+            {% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 影城介紹內文 -->
+  <div class="theater-body">
+    <div class="theater-text">
+      <h2>影城簡介</h2>
+      <p>{{ theater.desc }}</p>
+
+      <h2>交通資訊</h2>
+      <p>{{ theater.traffic }}</p>
+
+      <h2>影城資訊</h2>
+      <p>📞 服務專線：{{ theater.tel }}</p>
+      <p>📍 影城地址：{{ theater.address }}</p>
+    </div>
+
+    <!-- 右側可以先放一張靜態地圖（之後要換 Google Map 再改） -->
+    <div class="theater-map">
+      <img src="{{ url_for('static', filename='img/map_placeholder.jpg') }}" alt="map">
+      <p class="map-note">※ 之後可改成嵌入 Google Map iframe</p>
+    </div>
+  </div>
+
+</section>
+{% endblock %}

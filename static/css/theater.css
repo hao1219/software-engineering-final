@@ -46,3 +46,85 @@
   color: #333;
   line-height: 1.6;
 }
+
+.theater-detail {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding: 0 20px 40px;
+}
+
+.theater-banner img {
+  width: 100%;
+  display: block;
+}
+
+.theater-header {
+  margin-top: 16px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.theater-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.theater-title-row h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.theater-switch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.theater-switch select {
+  padding: 6px 10px;
+  font-size: 13px;
+  min-width: 260px;
+}
+
+/* 內文 + 地圖兩欄 */
+.theater-body {
+  display: flex;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.theater-text {
+  flex: 2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.theater-text h2 {
+  font-size: 18px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: #1E4A8F;
+}
+
+.theater-map {
+  flex: 1.2;
+}
+
+.theater-map img {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.map-note {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+}
