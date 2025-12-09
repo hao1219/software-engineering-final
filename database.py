@@ -2,6 +2,8 @@ import os
 import sqlite3
 from werkzeug.security import generate_password_hash
 
+import datetime
+
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -31,25 +33,22 @@ def init_db():
     conn.close()
 
 # ✅ register_user 改成四個參數
-def register_user(username, email, phone, password):  # 改成四個參數
+def register_user(username, email, phone, password):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
-
     try:
         password_hash = generate_password_hash(password)
-        cursor.execute(
-            "INSERT INTO members (username, email, phone, password_hash) VALUES (?, ?, ?, ?)",
-            (username, email, phone, password_hash)
-        )
+        now = datetime.datetime.now()  # 本機時間
+        cursor.execute("""
+            INSERT INTO members (username, email, phone, password_hash, created_at)
+            VALUES (?, ?, ?, ?, ?)
+        """, (username, email, phone, password_hash, now))
         conn.commit()
         return True
-
     except sqlite3.IntegrityError:
         return False
-
     finally:
         conn.close()
-
 
 def check_user_exists(email):
     conn = get_db_connection()
@@ -63,7 +62,7 @@ def check_user_exists(email):
 def get_all_members():
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT id, username, email, phone FROM members")
+    cursor.execute("  SELECT id  ,   username  ,   email  , phone  , created_at FROM members")
     members = cursor.fetchall()
     conn.close()
     return members
