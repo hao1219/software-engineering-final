@@ -11,7 +11,7 @@
   <div class="auth-card">
     <h1>會員登入</h1>
 
-    <!-- ✅ 登入表單 -->
+    <!-- 登入表單 -->
     <form id="loginForm">
       <label>電子郵件
         <input type="email" id="email" placeholder="請輸入Email" required>
@@ -32,7 +32,7 @@
   </div>
 </section>
 
-<!-- ✅ 串接登入 API -->
+<!-- 串接登入 API -->
 <script>
 document.getElementById("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
@@ -42,11 +42,9 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
 
   fetch("/api/login", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      username: email,   // ⚠️ 這裡對應你 database.py 的 username
+      email: email,   // 對應 database.py 的 email 欄位
       password: password
     })
   })
@@ -54,8 +52,8 @@ document.getElementById("loginForm").addEventListener("submit", function(e){
   .then(data => {
     alert(data.message);
 
-    if (data.success) {
-      // ✅ 登入成功 → 跳轉會員中心
+    if(data.success){
+      // 登入成功 → 跳轉會員中心
       window.location.href = "/member/profile";
     }
   })
