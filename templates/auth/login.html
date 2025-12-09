@@ -10,57 +10,20 @@
 <section class="auth-section">
   <div class="auth-card">
     <h1>會員登入</h1>
-
-    <!-- 登入表單 -->
-    <form id="loginForm">
+    <form>
       <label>電子郵件
-        <input type="email" id="email" placeholder="請輸入Email" required>
+        <input type="email" placeholder="請輸入Email">
       </label>
-
       <label>密碼
-        <input type="password" id="password" placeholder="請輸入密碼" required>
+        <input type="password" placeholder="請輸入密碼">
       </label>
-
       <button type="submit" class="auth-btn">登入</button>
     </form>
-
     <div class="auth-links">
       <a href="{{ url_for('forgot') }}">忘記密碼</a>
       <span>｜</span>
-      <a href="{{ url_for('register_page') }}">加入會員</a>
+      <a href="{{ url_for('register') }}">加入會員</a>
     </div>
   </div>
 </section>
-
-<!-- 串接登入 API -->
-<script>
-document.getElementById("loginForm").addEventListener("submit", function(e){
-  e.preventDefault();
-
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  fetch("/api/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: email,   // 對應 database.py 的 email 欄位
-      password: password
-    })
-  })
-  .then(res => res.json())
-  .then(data => {
-    alert(data.message);
-
-    if(data.success){
-      // 登入成功 → 跳轉會員中心
-      window.location.href = "/member/profile";
-    }
-  })
-  .catch(err => {
-    console.error("登入錯誤:", err);
-    alert("伺服器連線失敗");
-  });
-});
-</script>
 {% endblock %}

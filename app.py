@@ -1,53 +1,34 @@
 from flask import Flask, render_template
 from flask import Flask, render_template, request
 
-from database import db_api, init_db   # ✅ 匯入資料庫模組
-
 app = Flask(__name__)
-app.secret_key = "your_secret_key"
-
-# ✅ 註冊 Blueprint
-app.register_blueprint(db_api)
-
-# ✅ 初始化資料庫
-init_db()
 
 
-# ─── 首頁 ───
+# 首頁
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", movies=MOVIES)
 
 
-# ─── 會員系統 ───
-@app.route("/login", methods=["GET"])
-def login_page():
+# 4.1 會員系統
+@app.route("/login")
+def login():
     return render_template("auth/login.html")
 
 
-@app.route("/register", methods=["GET"])
-def register_page():
+@app.route("/register")
+def register():
     return render_template("auth/register.html")
 
 
-@app.route("/forgot", methods=["GET"])
-def forgot_page():
+@app.route("/forgot")
+def forgot():
     return render_template("auth/forgot_password.html")
 
 
-@app.route("/member/profile", methods=["GET"])
+@app.route("/member")
 def member_profile():
-    # 如果沒有登入就導回登入頁
-    if "user" not in session:
-        return redirect(url_for("login_page"))
-    return render_template("member/profile.html", email=session["user"])
-
-
-# ─── 登出功能 ───
-@app.route("/logout")
-def logout():
-    session.pop("user", None)
-    return redirect(url_for("login_page"))
+    return render_template("member/profile.html")
 
 # 影城介紹（Theater）
 @app.route("/theater")
@@ -569,6 +550,7 @@ def booking_select():
     return render_template(
         "booking/select.html",
         theater=theater,
+        movies=MOVIES,
         movie=movie,
         date=date,
         time=time
@@ -607,4 +589,4 @@ def order_detail(order_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5000)
