@@ -1,7 +1,16 @@
 from flask import Flask, render_template
 from flask import Flask, render_template, request
 
+from database import db_api, init_db   # ✅ 匯入資料庫模組
+
 app = Flask(__name__)
+app.secret_key = "your_secret_key"
+
+# ✅ 註冊 Blueprint
+app.register_blueprint(db_api)
+
+# ✅ 初始化資料庫
+init_db()
 
 
 # 首頁
@@ -588,4 +597,4 @@ def order_detail(order_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+    app.run(debug=True)
