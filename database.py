@@ -2,6 +2,8 @@ import os
 import sqlite3
 from werkzeug.security import generate_password_hash
 
+
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_NAME = os.path.join(BASE_DIR, "member.db")
 DB_NAME = "users.db"
@@ -61,7 +63,33 @@ def check_user_exists(email):
 def get_all_members():
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT id, name, email, phone FROM users")
+    cursor.execute("SELECT id, username, email, phone FROM members")
     members = cursor.fetchall()
     conn.close()
     return members
+
+
+# 刪除會員
+def delete_member(member_id):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM members WHERE id = ?", (member_id,))
+    conn.commit()
+    conn.close()
+
+
+# 編輯會員
+def update_member(member_id, username, email, phone):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+    try:
+        cursor.execute("""
+            UPDATE members SET username = ?, email = ?, phone = ?
+            WHERE id = ?
+        """, (username, email, phone, member_id))
+        conn.commit()
+        return True
+    except sqlite3.IntegrityError:
+        return False
+    finally:
+        conn.close()
