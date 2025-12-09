@@ -1,72 +1,67 @@
-# database.py
-# -----------------------------------------
-# 負責所有 SQLite 資料庫操作
-# -----------------------------------------
-
+import os
 import sqlite3
-from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.security import generate_password_hash
 
-DB_NAME = "member.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_NAME = os.path.join(BASE_DIR, "member.db")
+DB_NAME = "users.db"
 
+def get_db_connection():
+    conn = sqlite3.connect(DB_NAME)
+    conn.row_factory = sqlite3.Row
+    return conn
 
-# =========================================
-# 建立資料表（若不存在）
-# =========================================
 def init_db():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
-    cursor.execute(
-        """
+    cursor.execute("""
         CREATE TABLE IF NOT EXISTS members (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
+            username TEXT NOT NULL,
             email TEXT UNIQUE NOT NULL,
+            phone TEXT,
+            password_hash TEXT NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
-        """
-    )
-
+    """)
     conn.commit()
     conn.close()
 
-
-# =========================================
-# 新增會員（註冊）
-# =========================================
-def register_user(username, email, password):
+# ✅ register_user 改成四個參數
+def register_user(username, email, phone, password):  # 改成四個參數
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
-    hashed_pw = generate_password_hash(password)
-
     try:
+        password_hash = generate_password_hash(password)
         cursor.execute(
-            "INSERT INTO members (username, email, password) VALUES (?, ?, ?)",
-            (username, email, hashed_pw)
+            "INSERT INTO members (username, email, phone, password_hash) VALUES (?, ?, ?, ?)",
+            (username, email, phone, password_hash)
         )
         conn.commit()
-        conn.close()
         return True
 
     except sqlite3.IntegrityError:
-        # username 或 email 重複
-        conn.close()
         return False
 
+    finally:
+        conn.close()
 
-# =========================================
-# 查詢會員（登入用）
-# =========================================
-def login_user(email, password):
-    conn = sqlite3.connect(DB_NAME)
+
+def check_user_exists(email):
+    conn = get_db_connection()
     cursor = conn.cursor()
-
-    cursor.execute("SELECT id, username, password FROM members WHERE email = ?", (email,))
+    cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
     user = cursor.fetchone()
     conn.close()
+    return user
 
-    if user and check_password_hash(user[2], password):
-        return {"id": user[0], "username": user[1]}
-    return None
+# 🔥 你缺少的就是這段：取得所有會員資料
+def get_all_members():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, name, email, phone FROM users")
+    members = cursor.fetchall()
+    conn.close()
+    return members

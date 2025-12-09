@@ -33,22 +33,24 @@ def register():
         email = request.form.get("email")
         phone = request.form.get("phone")
         password = request.form.get("password")
-        confirm_password = request.form.get("confirm_password")
+        
 
-        # 密碼不一致
-        if password != confirm_password:
-            return render_template("auth/register.html", error="兩次密碼不相同")
-
-        # 儲存到資料庫
-        success = database.register_user(username, email, password)
+        
+        success = database.register_user(username, email, phone, password)
 
         if not success:
-            return render_template("auth/register.html", error="此 Email 或帳號已存在")
+            return render_template("auth/register.html", error="Email 已存在，請重新輸入")
 
-        # 註冊成功 → 導回首頁
         return redirect(url_for("index"))
 
     return render_template("auth/register.html")
+
+#新增一個後台查看註冊名單的頁面
+@app.route("/admin/members")
+def admin_members():
+    members = database.get_all_members()
+    return render_template("admin/members.html", members=members)
+
 
 @app.route("/forgot")
 def forgot():
