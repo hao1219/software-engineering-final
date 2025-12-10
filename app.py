@@ -2,7 +2,8 @@ from flask import Flask, render_template
 from flask import Flask, render_template, request
 
 from flask import Flask, render_template, request, redirect, url_for, session
-import database  # ← 你剛寫的 database.py
+import database  # 剛寫的 database.py
+import re
 
 app = Flask(__name__)
 app.secret_key = "yoursecret"
@@ -22,28 +23,63 @@ def login():
     return render_template("auth/login.html")
 
 
-# ================================
-# 註冊
-# ================================
+# -----------------------
+# 註冊頁面（GET + POST）
+# -----------------------
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
+        name = request.form["username"].strip()
+        id_number = request.form["id_number"].strip().upper()
+        email = request.form["email"].strip()
+        phone = request.form["phone"].strip()
+        birthday = request.form["birthday"].strip()
+        bank = request.form["bank_account"].strip()
+        password = request.form["password"]
+        confirm_password = request.form["confirm_password"]
 
-        username = request.form.get("username")
-        email = request.form.get("email")
-        phone = request.form.get("phone")
-        password = request.form.get("password")
-        
+        # ========= 後端驗證 =========
 
-        
-        success = database.register_user(username, email, phone, password)
+        # 身分證格式
+        if not re.match(r"^[A-Z][12]\d{8}$", id_number):
+            return render_template("auth/register.html", error="身分證格式錯誤")
 
-        if not success:
-            return render_template("auth/register.html", error="Email 已存在，請重新輸入")
+        # 信箱格式
+        if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+            return render_template("auth/register.html", error="Email 格式錯誤")
 
-        return redirect(url_for("index"))
+        # 手機格式
+        if not re.match(r"^09\d{8}$", phone):
+            return render_template("auth/register.html", error="手機格式錯誤（09xxxxxxxx）")
+
+        # 銀行帳號格式
+        if not re.match(r"^\d{10,14}$", bank):
+            return render_template("auth/register.html", error="銀行帳號格式錯誤（10–14碼）")
+
+        # 密碼一致
+        if password != confirm_password:
+            return render_template("auth/register.html", error="兩次密碼不相符")
+
+        # 身分證已存在
+        if database.id_exists(id_number):
+            return render_template("auth/register.html", error="此身分證已註冊")
+
+        # Email 已存在
+        if database.email_exists(email):
+            return render_template("auth/register.html", error="此 Email 已註冊")
+
+        # ========= 寫入資料庫 =========
+        database.register_user(
+            name, id_number, email, phone, birthday, bank, password
+        )
+
+        # ========= 自動登入（寫入 session） =========
+        session["user"] = email
+
+        return redirect("/")
 
     return render_template("auth/register.html")
+
 
 #新增一個後台查看註冊名單的頁面
 @app.route("/admin/members")
@@ -620,4 +656,5 @@ def order_detail(order_id):
 
 
 if __name__ == "__main__":
+    database.init_db()  # <-- 啟動時建立資料表
     app.run(debug=True, port=5000)

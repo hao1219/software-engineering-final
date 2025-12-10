@@ -9,33 +9,57 @@
 {% block content %}
 <section class="auth-section">
   <div class="auth-card">
-
     <h1>加入會員</h1>
 
-    <!-- 顯示後端錯誤訊息 -->
+    <!-- 顯示後端回傳的錯誤訊息 -->
     {% if error %}
-      <p class="error-message">{{ error }}</p>
+      <p style="color: red; margin-bottom: 15px;">{{ error }}</p>
     {% endif %}
 
-    <form method="POST" action="{{ url_for('register') }}">
+    <form method="POST" onsubmit="return validateForm()">
+
+      <!-- 姓名 -->
       <label>姓名
         <input type="text" name="username" placeholder="請輸入姓名" required>
       </label>
 
-      <label>電子郵件
-        <input type="email" name="email" placeholder="請輸入 Email" required>
+      <!-- 身分證號 -->
+      <label>身分證字號
+        <input type="text" name="id_number" placeholder="A123456789" required>
       </label>
 
+      <!-- 電子郵件 -->
+      <label>Email
+        <input type="email" name="email" placeholder="請輸入Email" required>
+      </label>
+
+      <!-- 手機 -->
       <label>手機號碼
-        <input type="tel" name="phone" placeholder="請輸入手機" required>
+        <input type="tel" name="phone" placeholder="09xxxxxxxx" required>
       </label>
 
+      <!-- 生日 -->
+      <label>生日
+        <input type="date" name="birthday" required>
+      </label>
+
+      <!-- 銀行帳號 -->
+      <label>付款銀行帳號
+        <input type="text" name="bank_account" placeholder="請輸入銀行帳號" required>
+      </label>
+
+      <!-- 密碼 -->
       <label>密碼
         <input type="password" name="password" placeholder="請輸入密碼" required>
       </label>
 
+      <!-- 再次輸入密碼 -->
+      <label>確認密碼
+        <input type="password" name="confirm_password" placeholder="請再輸入一次密碼" required>
+      </label>
+
       <label class="checkbox-row">
-        <input type="checkbox" name="agree" required>
+        <input type="checkbox" required>
         <span>我已閱讀並同意會員條款</span>
       </label>
 
@@ -43,4 +67,52 @@
     </form>
   </div>
 </section>
+
+<script>
+function validateForm() {
+    const id = document.querySelector("input[name='id_number']").value.trim();
+    const email = document.querySelector("input[name='email']").value.trim();
+    const phone = document.querySelector("input[name='phone']").value.trim();
+    const bank = document.querySelector("input[name='bank_account']").value.trim();
+    const pwd = document.querySelector("input[name='password']").value;
+    const pwd2 = document.querySelector("input[name='confirm_password']").value;
+
+    // 身分證驗證（台灣格式）
+    const idRegex = /^[A-Z][12]\d{8}$/;
+    if (!idRegex.test(id)) {
+        alert("身分證格式錯誤！");
+        return false;
+    }
+
+    // Email 格式
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert("Email 格式錯誤！");
+        return false;
+    }
+
+    // 手機格式（台灣 09 開頭）
+    const phoneRegex = /^09\d{8}$/;
+    if (!phoneRegex.test(phone)) {
+        alert("手機格式錯誤！必須為 09xxxxxxxx");
+        return false;
+    }
+
+    // 銀行帳號（10~14碼數字）
+    const bankRegex = /^\d{10,14}$/;
+    if (!bankRegex.test(bank)) {
+        alert("銀行帳號格式錯誤（10~14 位數字）！");
+        return false;
+    }
+
+    // 密碼一致
+    if (pwd !== pwd2) {
+        alert("兩次密碼不相符！");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
 {% endblock %}
