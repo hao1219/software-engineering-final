@@ -139,15 +139,15 @@ def get_member_by_id(member_id):
     return member
 
 # 更新會員資料（全部欄位）
-def update_member(member_id, username, email, phone, birthday, bank_account):
+def update_member(member_id, username, id_number, email, phone, birthday, bank_account, password):
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
         cursor.execute("""
             UPDATE users
-            SET username = ?, email = ?, phone = ?, birthday = ?, bank_account = ?
-            WHERE id = ?
-        """, (username, email, phone, birthday, bank_account, member_id))
+            SET username=?, id_number=?, email=?, phone=?, birthday=?, bank_account=?, password=?
+            WHERE id=?
+        """, (username, id_number, email, phone, birthday, bank_account, password, member_id))
         conn.commit()
         return True
     except sqlite3.IntegrityError:

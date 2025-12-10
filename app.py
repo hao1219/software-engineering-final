@@ -676,20 +676,27 @@ def admin_edit_member(member_id):
 @app.route("/admin/member/update/<int:member_id>", methods=["POST"])
 def admin_update_member(member_id):
     username = request.form["username"]
+    id_number = request.form["id_number"]
     email = request.form["email"]
     phone = request.form["phone"]
     birthday = request.form["birthday"]
     bank_account = request.form["bank_account"]
+    password = request.form["password"]
 
-    success = update_member(member_id, username, email, phone, birthday, bank_account)
-
-    if success:
-        flash("會員資料已更新成功", "success")
+    # 密碼留空不修改
+    if password:
+        password_hash = generate_password_hash(password)
     else:
-        flash("Email 重複，更新失敗！", "error")
+        user = database.get_member_by_id(member_id)
+        password_hash = user["password"]
+
+    success = database.update_member(member_id, username, id_number, email, phone, birthday, bank_account, password_hash)
+    if success:
+        flash("會員資料更新成功")
+    else:
+        flash("Email 或身份證已存在，更新失敗")
 
     return redirect(url_for("admin_members"))
-
 
 
 if __name__ == "__main__":
