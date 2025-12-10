@@ -2,18 +2,34 @@
 {% block title %}編輯會員{% endblock %}
 
 {% block content %}
-<h1>編輯會員</h1>
+<div class="container">
+  <h2>編輯會員資料</h2>
 
-<form method="post">
-    <label>姓名
-        <input type="text" name="username" value="{{ member[1] }}">
-    </label>
-    <label>Email
-        <input type="email" name="email" value="{{ member[2] }}">
-    </label>
-    <label>手機
-        <input type="text" name="phone" value="{{ member[3] }}">
-    </label>
-    <button type="submit">更新</button>
-</form>
+  <form action="/admin/member/update/{{ member.id }}" method="post">
+
+    <label>姓名：</label>
+    <input type="text" name="username" value="{{ member.username }}" required>
+
+    <label>身分證：</label>
+    <input type="text" name="id_number" value="{{ member.id_number }}" required>
+
+    <label>Email：</label>
+    <input type="email" name="email" value="{{ member.email }}" required>
+
+    <label>電話：</label>
+    <input type="text" name="phone" value="{{ member.phone }}" required>
+
+    <label>生日：</label>
+    <input type="date" name="birthday" value="{{ member.birthday }}" required>
+
+    <label>銀行帳號：</label>
+    <input type="text" name="bank_account" value="{{ member.bank_account }}" required>
+
+    <label>密碼（如不修改請留空）：</label>
+    <input type="password" name="password" placeholder="留空則不修改">
+
+    <button type="submit">儲存修改</button>
+  </form>
+
+</div>
 {% endblock %}

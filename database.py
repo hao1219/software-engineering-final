@@ -100,6 +100,27 @@ def get_all_members():
     return members
 
 
+def update_member_all(member_id, username, id_number, email, phone, birthday, bank_account, password=None):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    if password:  # 有填新密碼
+        cursor.execute("""
+            UPDATE users 
+            SET username=?, id_number=?, email=?, phone=?, birthday=?, bank_account=?, password=?
+            WHERE id=?
+        """, (username, id_number, email, phone, birthday, bank_account, password, member_id))
+    else:  # 未改密碼
+        cursor.execute("""
+            UPDATE users 
+            SET username=?, id_number=?, email=?, phone=?, birthday=?, bank_account=?
+            WHERE id=?
+        """, (username, id_number, email, phone, birthday, bank_account, member_id))
+
+    conn.commit()
+    conn.close()
+
+
 # 刪除會員（修正：指向 users 表）
 def delete_member(member_id):
     conn = get_db_connection()
@@ -108,18 +129,25 @@ def delete_member(member_id):
     conn.commit()
     conn.close()
 
+# 取得單一會員
+def get_member_by_id(member_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM users WHERE id = ?", (member_id,))
+    member = cursor.fetchone()
+    conn.close()
+    return member
 
-# 編輯會員（修正文法）
-def update_member(member_id, username, email, phone):
+# 更新會員資料（全部欄位）
+def update_member(member_id, username, email, phone, birthday, bank_account):
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
         cursor.execute("""
             UPDATE users
-            SET username = ?, email = ?, phone = ?
+            SET username = ?, email = ?, phone = ?, birthday = ?, bank_account = ?
             WHERE id = ?
-        """, (username, email, phone, member_id))
-
+        """, (username, email, phone, birthday, bank_account, member_id))
         conn.commit()
         return True
     except sqlite3.IntegrityError:
