@@ -7,84 +7,85 @@
 {% endblock %}
 
 {% block content %}
+<section class="theater-section">
+  <div class="theater-wrap">
 
-<section class="theater-wrap">
-
-  <!-- 區域標題：雙北 -->
-  <h2 class="area-title">雙北</h2>
-  <div class="theater-grid">
-    {% for t in theaters if "台北" in t.name or "新北" in t.address %}
-    <div class="theater-card">
-      <img src="{{ url_for('static', filename='img/' + t.img) }}">
-      <div class="info">
-        <h3>{{ t.name }}</h3>
-        <p class="addr">📍 {{ t.address }}</p>
-        <p class="tel">📞 {{ t.tel }}</p>
-      </div>
+    <!-- 雙北 -->
+    <h2 class="area-title">雙北</h2>
+    <div class="theater-grid">
+      {% for t in theaters if t.region == "雙北" %}
+      <!-- 這裡改成 <a>，href 連到 /theater/<id> -->
+      <a href="{{ url_for('theater_detail', theater_id=t.id) }}" class="theater-card">
+        <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
+        <div class="info">
+          <h3>{{ t.name }}</h3>
+          <p class="addr">📍 {{ t.address }}</p>
+          <p class="tel">📞 {{ t.tel }}</p>
+        </div>
+      </a>
+      {% endfor %}
     </div>
-    {% endfor %}
+
+    <!-- 桃竹苗 -->
+    <h2 class="area-title">桃竹苗</h2>
+    <div class="theater-grid">
+      {% for t in theaters if t.region == "桃竹苗" %}
+      <a href="{{ url_for('theater_detail', theater_id=t.id) }}" class="theater-card">
+        <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
+        <div class="info">
+          <h3>{{ t.name }}</h3>
+          <p class="addr">📍 {{ t.address }}</p>
+          <p class="tel">📞 {{ t.tel }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- 中部 -->
+    <h2 class="area-title">中部</h2>
+    <div class="theater-grid">
+      {% for t in theaters if t.region == "中部" %}
+      <a href="{{ url_for('theater_detail', theater_id=t.id) }}" class="theater-card">
+        <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
+        <div class="info">
+          <h3>{{ t.name }}</h3>
+          <p class="addr">📍 {{ t.address }}</p>
+          <p class="tel">📞 {{ t.tel }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- 南部 -->
+    <h2 class="area-title">南部</h2>
+    <div class="theater-grid">
+      {% for t in theaters if t.region == "南部" %}
+      <a href="{{ url_for('theater_detail', theater_id=t.id) }}" class="theater-card">
+        <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
+        <div class="info">
+          <h3>{{ t.name }}</h3>
+          <p class="addr">📍 {{ t.address }}</p>
+          <p class="tel">📞 {{ t.tel }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- 東部 -->
+    <h2 class="area-title">東部</h2>
+    <div class="theater-grid">
+      {% for t in theaters if t.region == "東部" %}
+      <a href="{{ url_for('theater_detail', theater_id=t.id) }}" class="theater-card">
+        <img src="{{ url_for('static', filename='img/' + t.img) }}" alt="{{ t.name }}">
+        <div class="info">
+          <h3>{{ t.name }}</h3>
+          <p class="addr">📍 {{ t.address }}</p>
+          <p class="tel">📞 {{ t.tel }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
   </div>
-
-  <!-- 區域標題：桃竹苗 -->
-  <h2 class="area-title">桃竹苗</h2>
-  <div class="theater-grid">
-    {% for t in theaters if "桃園" in t.address or "新竹" in t.address or "苗栗" in t.address %}
-    <div class="theater-card">
-      <img src="{{ url_for('static', filename='img/' + t.img) }}">
-      <div class="info">
-        <h3>{{ t.name }}</h3>
-        <p class="addr">📍 {{ t.address }}</p>
-        <p class="tel">📞 {{ t.tel }}</p>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-
-  <!-- 區域標題：中部 -->
-  <h2 class="area-title">中部</h2>
-  <div class="theater-grid">
-    {% for t in theaters if "台中" in t.address %}
-    <div class="theater-card">
-      <img src="{{ url_for('static', filename='img/' + t.img) }}">
-      <div class="info">
-        <h3>{{ t.name }}</h3>
-        <p class="addr">📍 {{ t.address }}</p>
-        <p class="tel">📞 {{ t.tel }}</p>
-      </div>
-    </div>
-    {% endfor %}
-  </div>  
-
-  <!-- 區域標題：南部 -->
-  <h2 class="area-title">南部</h2>
-  <div class="theater-grid">
-    {% for t in theaters if "台南" in t.address or "高雄" in t.address %}
-    <div class="theater-card">
-      <img src="{{ url_for('static', filename='img/' + t.img) }}">
-      <div class="info">
-        <h3>{{ t.name }}</h3>
-        <p class="addr">📍 {{ t.address }}</p>
-        <p class="tel">📞 {{ t.tel }}</p>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-
-  <!-- 區域標題：東部 -->
-  <h2 class="area-title">東部</h2>
-  <div class="theater-grid">
-    {% for t in theaters if "花蓮" in t.address %}
-    <div class="theater-card">
-      <img src="{{ url_for('static', filename='img/' + t.img) }}">
-      <div class="info">
-        <h3>{{ t.name }}</h3>
-        <p class="addr">📍 {{ t.address }}</p>
-        <p class="tel">📞 {{ t.tel }}</p>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-
 </section>
-
 {% endblock %}

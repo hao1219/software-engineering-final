@@ -1,8 +1,5 @@
-from flask import Flask, render_template
-from flask import Flask, render_template, request
-
 from flask import Flask, render_template, request, redirect, url_for, session
-import database  # ← 你剛寫的 database.py
+import database  # 你自己的 database.py（裡面要有 init_db / register_user / get_all_members）
 
 app = Flask(__name__)
 app.secret_key = "yoursecret"
@@ -10,205 +7,260 @@ app.secret_key = "yoursecret"
 # 啟動伺服器時建立資料庫
 database.init_db()
 
-# 首頁
-@app.route("/")
-def index():
-    return render_template("index.html", movies=MOVIES)
+# ================= 影城資料（之後可搬進資料庫） =================
+THEATERS = [
+    # ─── 雙北 ───
+    {
+        "id": 1,
+        "slug": "taipei-xinyi",
+        "region": "雙北",
+        "name": "台北信義威力影城",
+        "img": "theater_xinyi.jpg",
+        "address": "台北市信義區松壽路20號",
+        "tel": "(02) 8780-5566",
+        "desc": "台北信義威力影城是全台第一座以「影城」概念興建的影城，提供最新規格廳院與舒適觀影環境。",
+        "traffic": "捷運象山站 1 號出口，步行約 8 分鐘；多條公車路線於松壽路口下車。",
+        "google_map": ""
+    },
+    {
+        "id": 2,
+        "slug": "taipei-qsquare",
+        "region": "雙北",
+        "name": "台北京站威力影城",
+        "img": "theater_qsquare.jpg",
+        "address": "台北市大同區市民大道一段209號5樓（Q square 京站時尚廣場）",
+        "tel": "(02) 2552-5511",
+        "desc": "位於台北轉運站上方，結合交通樞紐與購物商場，提供通勤族最方便的影城選擇。",
+        "traffic": "捷運台北車站 M1、Y3 出口；台鐵、高鐵皆可步行抵達。",
+        "google_map": ""
+    },
+    {
+        "id": 3,
+        "slug": "taipei-nangang",
+        "region": "雙北",
+        "name": "台北南港 LaLaport 威力影城",
+        "img": "theater_nangang.jpg",
+        "address": "台北市南港區經貿二路131號5樓（南港 LaLaport 購物中心）",
+        "tel": "(02) 2785-1688",
+        "desc": "結合 LaLaport 購物中心的複合式影城，提供多元餐飲購物與影廳選擇。",
+        "traffic": "捷運南港展覽館站 2 號出口，步行約 5 分鐘。",
+        "google_map": ""
+    },
+    {
+        "id": 4,
+        "slug": "taipei-ximen",
+        "region": "雙北",
+        "name": "台北西門威力影城",
+        "img": "theater_ximen.jpg",
+        "address": "台北市萬華區漢中街52號8樓",
+        "tel": "(02) 2312-3232",
+        "desc": "位於西門町商圈核心，年輕族群聚集的流行娛樂據點。",
+        "traffic": "捷運西門站 6 號出口，步行約 6 分鐘。",
+        "google_map": ""
+    },
+    {
+        "id": 5,
+        "slug": "xinban-yulon",
+        "region": "雙北",
+        "name": "新店裕隆城威力影城",
+        "img": "theater_yulon.jpg",
+        "address": "新北市新店區中興路三段70號7樓（裕隆城）",
+        "tel": "(02) 8911-5221",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 6,
+        "slug": "banciao-megacity",
+        "region": "雙北",
+        "name": "板橋大遠百威力影城",
+        "img": "theater_banciao.jpg",
+        "address": "新北市板橋區新站路28號10樓（Mega City 板橋大遠百）",
+        "tel": "(02) 7738-6608",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 7,
+        "slug": "zhonghe-globalmall",
+        "region": "雙北",
+        "name": "中和環球威力影城",
+        "img": "theater_zhonghe.jpg",
+        "address": "新北市中和區中山路三段122號4樓（Global Mall 環球中和）",
+        "tel": "(02) 8226-6063",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 8,
+        "slug": "linkou-mitsui",
+        "region": "雙北",
+        "name": "林口 MITSUI OUTLET PARK 威力影城",
+        "img": "theater_linkou.jpg",
+        "address": "新北市林口區文化三路一段356號3樓（MITSUI OUTLET PARK 林口）",
+        "tel": "(02) 2606-8099",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
 
+    # ─── 桃竹苗 ───
+    {
+        "id": 9,
+        "slug": "taoyuan-tonlin",
+        "region": "桃竹苗",
+        "name": "桃園統領威力影城",
+        "img": "theater_taoyuan_tonlin.jpg",
+        "address": "桃園市桃園區中正路61號9樓（統領廣場 TONLIN PLAZA）",
+        "tel": "(03) 333-3232",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 10,
+        "slug": "taoyuan-geleven",
+        "region": "桃竹苗",
+        "name": "桃園桃知道威力影城",
+        "img": "theater_taoyuan_geleven.jpg",
+        "address": "桃園市桃園區南平路301號4樓（桃知道 GELEVEN PLAZA）",
+        "tel": "(03) 317-5353",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 11,
+        "slug": "hsinchu-fe21",
+        "region": "桃竹苗",
+        "name": "新竹大遠百威力影城",
+        "img": "theater_hsinchu_fe21.jpg",
+        "address": "新竹市西大路323號8樓（新竹大遠百）",
+        "tel": "(03) 524-1166",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 12,
+        "slug": "hsinchu-bigcity",
+        "region": "桃竹苗",
+        "name": "新竹巨城威力影城",
+        "img": "theater_hsinchu_bigcity.jpg",
+        "address": "新竹市民權路176號4樓之3（Big City 遠東巨城購物中心）",
+        "tel": "(03) 534-6999",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 13,
+        "slug": "toufen",
+        "region": "桃竹苗",
+        "name": "頭份尚順威力影城",
+        "img": "theater_toufen.jpg",
+        "address": "苗栗縣頭份市育樂街8號7樓（尚順購物中心）",
+        "tel": "(037) 686-866",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
 
-# 4.1 會員系統
-@app.route("/login")
-def login():
-    return render_template("auth/login.html")
+    # ─── 中部 ───
+    {
+        "id": 14,
+        "slug": "taichung-topcity",
+        "region": "中部",
+        "name": "台中大遠百威力影城",
+        "img": "theater_taichung_topcity.jpg",
+        "address": "台中市西屯區臺灣大道三段251號13樓（Top City 台中大遠百）",
+        "tel": "(04) 2258-8511",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 15,
+        "slug": "taichung-taroko",
+        "region": "中部",
+        "name": "台中大魯閣新時代威力影城",
+        "img": "theater_taichung_taroko.jpg",
+        "address": "台中市東區復興路四段186號4樓（台中大魯閣新時代購物中心）",
+        "tel": "(04) 2228-0388",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
 
+    # ─── 南部 ───
+    {
+        "id": 16,
+        "slug": "tainan-fe21",
+        "region": "南部",
+        "name": "台南大遠百威力影城",
+        "img": "theater_tainan_fe21.jpg",
+        "address": "台南市中西區公園路60號6樓（台南大遠百公園店）",
+        "tel": "(06) 600-5566",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 17,
+        "slug": "tainan-focus",
+        "region": "南部",
+        "name": "台南 FOCUS 威力影城",
+        "img": "theater_tainan_focus.jpg",
+        "address": "台南市中西區中山路166號11樓（Focus 時尚流行館）",
+        "tel": "(06) 222-3566",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 18,
+        "slug": "tainan-tsmall",
+        "region": "南部",
+        "name": "台南南紡威力影城",
+        "img": "theater_tainan_tsmall.jpg",
+        "address": "台南市東區中華東路一段366號5樓、以及中華東路一段358號B1樓（南紡購物中心）",
+        "tel": "(06) 237-2255",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+    {
+        "id": 19,
+        "slug": "kaohsiung-fe21",
+        "region": "南部",
+        "name": "高雄大遠百威力影城",
+        "img": "theater_kaohsiung_fe21.jpg",
+        "address": "高雄市苓雅區三多四路21號13樓（高雄大遠百購物中心）",
+        "tel": "(07) 334-5566",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
 
-# ================================
-# 註冊
-# ================================
-@app.route("/register", methods=["GET", "POST"])
-def register():
-    if request.method == "POST":
+    # ─── 東部 ───
+    {
+        "id": 20,
+        "slug": "hualien-paradiso",
+        "region": "東部",
+        "name": "花蓮新天堂樂園威力影城",
+        "img": "theater_hualien_paradiso.jpg",
+        "address": "花蓮縣吉安鄉南濱路一段503號3樓（花蓮新天堂樂園購物商場）",
+        "tel": "(03) 842-1133",
+        "desc": "",
+        "traffic": "",
+        "google_map": ""
+    },
+]
 
-        username = request.form.get("username")
-        email = request.form.get("email")
-        phone = request.form.get("phone")
-        password = request.form.get("password")
-        
-
-        
-        success = database.register_user(username, email, phone, password)
-
-        if not success:
-            return render_template("auth/register.html", error="Email 已存在，請重新輸入")
-
-        return redirect(url_for("index"))
-
-    return render_template("auth/register.html")
-
-#新增一個後台查看註冊名單的頁面
-@app.route("/admin/members")
-def admin_members():
-    members = database.get_all_members()
-    return render_template("admin/members.html", members=members)
-
-
-@app.route("/forgot")
-def forgot():
-    return render_template("auth/forgot_password.html")
-
-
-@app.route("/member")
-def member_profile():
-    return render_template("member/profile.html")
-
-# 影城介紹（Theater）
-@app.route("/theater")
-def theater():
-    theaters = [
-        # ─── 雙北 ───
-        {
-            "name": "台北信義威力影城",
-            "img": "theater_xinyi.jpg",
-            "address": "台北市信義區松壽路20號",
-            "tel": "(02) 8780-5566"
-        },
-        {
-            "name": "台北京站威力影城",
-            "img": "theater_qsquare.jpg",
-            "address": "台北市大同區市民大道一段209號5樓（Q square 京站時尚廣場）",
-            "tel": "(02) 2552-5511"
-        },
-        {
-            "name": "台北南港 LaLaport 威力影城",
-            "img": "theater_nangang.jpg",
-            "address": "台北市南港區經貿二路131號5樓（南港 LaLaport 購物中心）",
-            "tel": "(02) 2785-1688"
-        },
-        {
-            "name": "台北西門威力影城",
-            "img": "theater_ximen.jpg",
-            "address": "台北市萬華區漢中街52號8樓",
-            "tel": "(02) 2312-3232"
-        },
-        {
-            "name": "新店裕隆城威力影城",
-            "img": "theater_yulon.jpg",
-            "address": "新北市新店區中興路三段70號7樓（裕隆城）",
-            "tel": "(02) 8911-5221"
-        },
-        {
-            "name": "板橋大遠百威力影城",
-            "img": "theater_banciao.jpg",
-            "address": "新北市板橋區新站路28號10樓（Mega City 板橋大遠百）",
-            "tel": "(02) 7738-6608"
-        },
-        {
-            "name": "中和環球威力影城",
-            "img": "theater_zhonghe.jpg",
-            "address": "新北市中和區中山路三段122號4樓（Global Mall 環球中和）",
-            "tel": "(02) 8226-6063"
-        },
-        {
-            "name": "林口 MITSUI OUTLET PARK 威力影城",
-            "img": "theater_linkou.jpg",
-            "address": "新北市林口區文化三路一段356號3樓（MITSUI OUTLET PARK 林口）",
-            "tel": "(02) 2606-8099"
-        },
-
-        # ─── 桃竹苗 ───
-        {
-            "name": "桃園統領威力影城",
-            "img": "theater_taoyuan_tonlin.jpg",
-            "address": "桃園市桃園區中正路61號9樓（統領廣場 TONLIN PLAZA）",
-            "tel": "(03) 333-3232"
-        },
-        {
-            "name": "桃園桃知道威力影城",
-            "img": "theater_taoyuan_geleven.jpg",
-            "address": "桃園市桃園區南平路301號4樓（桃知道 GELEVEN PLAZA）",
-            "tel": "(03) 317-5353"
-        },
-        {
-            "name": "新竹大遠百威力影城",
-            "img": "theater_hsinchu_fe21.jpg",
-            "address": "新竹市西大路323號8樓（新竹大遠百）",
-            "tel": "(03) 524-1166"
-        },
-        {
-            "name": "新竹巨城威力影城",
-            "img": "theater_hsinchu_bigcity.jpg",
-            "address": "新竹市民權路176號4樓之3（Big City 遠東巨城購物中心）",
-            "tel": "(03) 534-6999"
-        },
-        {
-            "name": "頭份尚順威力影城",
-            "img": "theater_toufen.jpg",
-            "address": "苗栗縣頭份市育樂街8號7樓（尚順購物中心）",
-            "tel": "(037) 686-866"
-        },
-
-        # ─── 中部 ───
-        {
-            "name": "台中大遠百威力影城",
-            "img": "theater_taichung_topcity.jpg",
-            "address": "台中市西屯區臺灣大道三段251號13樓（Top City 台中大遠百）",
-            "tel": "(04) 2258-8511"
-        },
-        {
-            "name": "台中大魯閣新時代威力影城",
-            "img": "theater_taichung_taroko.jpg",
-            "address": "台中市東區復興路四段186號4樓（台中大魯閣新時代購物中心）",
-            "tel": "(04) 2228-0388"
-        },
-
-        # ─── 南部 ───
-        {
-            "name": "台南大遠百威力影城",
-            "img": "theater_tainan_fe21.jpg",
-            "address": "台南市中西區公園路60號6樓（台南大遠百公園店）",
-            "tel": "(06) 600-5566"
-        },
-        {
-            "name": "台南 FOCUS 威力影城",
-            "img": "theater_tainan_focus.jpg",
-            "address": "台南市中西區中山路166號11樓（Focus 時尚流行館）",
-            "tel": "(06) 222-3566"
-        },
-        {
-            "name": "台南南紡威力影城",
-            "img": "theater_tainan_tsmall.jpg",
-            "address": "台南市東區中華東路一段366號5樓、以及中華東路一段358號B1樓（南紡購物中心）",
-            "tel": "(06) 237-2255"
-        },
-        {
-            "name": "高雄大遠百威力影城",
-            "img": "theater_kaohsiung_fe21.jpg",
-            "address": "高雄市苓雅區三多四路21號13樓（高雄大遠百購物中心）",
-            "tel": "(07) 334-5566"
-        },
-
-        # ─── 東部 ───
-        {
-            "name": "花蓮新天堂樂園威力影城",
-            "img": "theater_hualien_paradiso.jpg",
-            "address": "花蓮縣吉安鄉南濱路一段503號3樓（花蓮新天堂樂園購物商場）",
-            "tel": "(03) 842-1133"
-        },
-    ]
-
-    return render_template("theater.html", theaters=theaters)
-
-
-# 4.2 電影展示
-@app.route("/movies")
-def movie_list():
-    hot_movies = [m for m in MOVIES if m["status"] == "now"]
-    coming_movies = [m for m in MOVIES if m["status"] == "coming"]
-    return render_template(
-        "movies/list.html",
-        hot_movies=hot_movies,
-        coming_movies=coming_movies,
-    )
+# ================= 電影資料 =================
 MOVIES = [
     {
         "id": 1,
@@ -290,7 +342,7 @@ MOVIES = [
         "tags": ["數位", "4DX"],
         "ribbon": "票房前五",
     },
-        {
+    {
         "id": 6,
         "title": "終極戰士：殺戮星球",
         "title_en": "PREDATOR BADLANDS",
@@ -370,7 +422,7 @@ MOVIES = [
         "tags": ["特別場", "TITAN 特別場"],
         "ribbon": "特別場"
     },
-        {
+    {
         "id": 14,
         "title": "換乘真愛",
         "title_en": "ETERNITY",
@@ -563,6 +615,83 @@ MOVIES = [
         "ribbon": "護 6+"
     },
 ]
+
+# ================= 首頁 =================
+@app.route("/")
+def index():
+    return render_template("index.html", movies=MOVIES)
+
+# ================= 會員系統 =================
+@app.route("/login")
+def login():
+    return render_template("auth/login.html")
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username")
+        email = request.form.get("email")
+        phone = request.form.get("phone")
+        password = request.form.get("password")
+
+        success = database.register_user(username, email, phone, password)
+
+        if not success:
+            return render_template(
+                "auth/register.html",
+                error="Email 已存在，請重新輸入"
+            )
+
+        return redirect(url_for("index"))
+
+    return render_template("auth/register.html")
+
+
+@app.route("/admin/members")
+def admin_members():
+    members = database.get_all_members()
+    return render_template("admin/members.html", members=members)
+
+
+@app.route("/forgot")
+def forgot():
+    return render_template("auth/forgot_password.html")
+
+
+@app.route("/member")
+def member_profile():
+    return render_template("member/profile.html")
+
+# ================= 影城介紹 =================
+# 影城總覽
+@app.route("/theater")
+def theater():
+    return render_template("theater.html", theaters=THEATERS)
+
+# 影城詳細資訊頁
+@app.route("/theater/<int:theater_id>")
+def theater_detail(theater_id):
+    theater = next((t for t in THEATERS if t["id"] == theater_id), None)
+    if not theater:
+        return "Theater not found", 404
+
+    return render_template(
+        "theater_detail.html",
+        theater=theater,
+        all_theaters=THEATERS
+    )
+# ================= 電影展示 =================
+@app.route("/movies")
+def movie_list():
+    hot_movies = [m for m in MOVIES if m["status"] == "now"]
+    coming_movies = [m for m in MOVIES if m["status"] == "coming"]
+    return render_template(
+        "movies/list.html",
+        hot_movies=hot_movies,
+        coming_movies=coming_movies,
+    )
+
 @app.route("/movies/<int:movie_id>")
 def movie_detail(movie_id):
     movie = next((m for m in MOVIES if m["id"] == movie_id), None)
@@ -570,7 +699,7 @@ def movie_detail(movie_id):
         return "Movie not found", 404
     return render_template("movies/detail.html", movie=movie)
 
-# 4.3 訂票系統
+# ================= 訂票系統 =================
 @app.route("/booking/select")
 def booking_select():
     theater = request.args.get("theater", "")
@@ -607,8 +736,7 @@ def booking_payment():
 def booking_confirm():
     return render_template("booking/confirm.html")
 
-
-# 4.4 訂票記錄
+# ================= 訂票記錄 =================
 @app.route("/orders")
 def order_list():
     return render_template("orders/list.html")
@@ -620,4 +748,4 @@ def order_detail(order_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)
