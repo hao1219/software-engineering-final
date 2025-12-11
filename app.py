@@ -760,7 +760,7 @@ def order_detail(order_id):
 
 
 if __name__ == "__main__":
-    database.init_db()
-    database.init_order_db()
-    database.insert_test_orders()  # <--- 插入測試訂單
+
     app.run(debug=True, port=5000)
+
+
