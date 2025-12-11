@@ -1,11 +1,11 @@
 /* ================== 影城列表頁 ================== */
 
 /* 針對影城列表頁強制左右留白（記得在 theater.html 的 <body> 加上 class="page-theater"） */
+/* 全頁背景白 */
 body.page-theater {
-  padding-left: 48px !important;
-  padding-right: 48px !important;
-  background: #f8f9fa;   /* 看起來比較像威秀的淡灰底 */
+  background: #ffffff !important;
 }
+
 
 /* 包住整個影城列表的外框 */
 .theater-wrap {

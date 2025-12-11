@@ -7,15 +7,17 @@
 {% endblock %}
 
 {% block content %}
-<section class="theater-detail">
+<section class="theater-detail page-theater">
 
-  <!-- 上方大圖 Banner -->
+  <!-- Banner：若沒設定 banner，就退回用列表那張 img -->
   <div class="theater-banner">
-    {# 這裡用 theater.banner，如果你還沒在 THEATERS 裡加，就先暫時改成 theater.img 也可以 #}
-    <img src="{{ url_for('static', filename='img/' + (theater.banner or theater.img)) }}" alt="{{ theater.name }}">
+    <img
+      src="{{ url_for('static', filename='img/' + (theater.banner or theater.img)) }}"
+      alt="{{ theater.name }}"
+    >
   </div>
 
-  <!-- 標題區：麵包屑 + 影城名稱 + 右邊切換下拉 -->
+  <!-- 標題 + 切換 -->
   <div class="theater-header">
     <div class="breadcrumb">
       首頁 &gt; 影城介紹 &gt; {{ theater.name }}
@@ -38,57 +40,24 @@
     </div>
   </div>
 
-  <!-- ① 上方整段文字介紹（照官方那塊） -->
+  <!-- 上面的大段介紹文字（每家不同） -->
   <div class="theater-intro">
-    {% if theater.id == 1 %}
-      <p>
-        台北信義威秀影城是全台第一座以「影城」概念興建的影城。
-      </p>
-      <p>
-        出自名室內設計師之手的15間影廳院，為全國第一座專門為放映電影而量身打造的建築設計，
-        提供了由現成建築物改裝的傳統電影院無法擁有的舒適視聽空間。
-      </p>
-      <p>
-        皆具備超大型廣角弧形銀幕及球場座位排列的座椅，提供威秀影城之觀眾寬敞舒適、無障礙的空間。
-        現影廳數為15座影廳，其中12~16影廳，5座影廳與金馬執行委員會合作，
-        由名設計師方序中與究方社團隊，辣刀改造原影城空間，以「電影的魔幻時刻」為設計概念，
-        改造大廳廊道、影廳內裝。
-      </p>
-      <p>
-        世界上最棒的影廳之一的4DX影廳，威秀影城2013年獨家引進，打造「台北信義威秀影城」全台首座4DX影廳，
-        帶給您世界級的最新影音感官全體驗效果。為滿足觀眾視聽至高無上的享受，
-        台北信義威秀影城將持續應用最新科技，為未來影城之設計規劃建立新規範，也為台灣的電影院史上樹立新的里程碑。
-      </p>
-
-      <p class="intro-subtitle">※本影城為方便消費者，亦設有無障礙空間。</p>
-      <ul class="intro-list">
-        <li>輪椅席(共40個席次)：第1、3–11、12廳各3席，第2、13–16廳各2席</li>
-        <li>無障礙電梯：一樓手扶梯旁</li>
-        <li>無障礙坡道：二樓第12廳前</li>
-        <li>無障礙停車位：地下停車場二樓</li>
-        <li>無障礙廁所</li>
-      </ul>
-
-      <p>
-        本據點共15座影廳2,681席座位、40席無障礙座位，內容：
-        1座4DX影廳、140個座位。
-      </p>
-    {% else %}
-      <p>這裡可以放 {{ theater.name }} 的詳細介紹文字，之後你要再補內容就寫在這裡。</p>
-    {% endif %}
+    {{ theater.description | safe }}
   </div>
-  <!-- ③ 三張縮圖區（模仿官網的輪播縮圖） -->
+
+  <!-- 三張照片 -->
+  {% if theater.gallery %}
   <div class="theater-gallery">
-    <!-- 檔名可自行替換成你有的圖，先示範三張 -->
-    <img src="{{ url_for('static', filename='img/theater_xinyi_1.jpg') }}" alt="{{ theater.name }} 圖1">
-    <img src="{{ url_for('static', filename='img/theater_xinyi_2.jpg') }}" alt="{{ theater.name }} 圖2">
-    <img src="{{ url_for('static', filename='img/theater_xinyi_3.jpg') }}" alt="{{ theater.name }} 圖3">
+    {% for g in theater.gallery %}
+    <img src="{{ url_for('static', filename='img/' + g) }}" alt="{{ theater.name }} 照片">
+    {% endfor %}
   </div>
-  <!-- ② 下方「影城資訊」 + 地圖兩欄 -->
+  {% endif %}
+
+  <!-- 影城資訊 + Google Map -->
   <div class="theater-info-block">
-    <!-- 左邊文字區 -->
     <div class="info-left">
-      <h2>影城資訊</h2>
+      <h2>影城資料</h2>
 
       <div class="info-item">
         <div class="info-label">📞 服務專線：</div>
@@ -101,36 +70,28 @@
       </div>
 
       <div class="info-item">
-        <div class="info-label">🚍 交通資訊：</div>
-        {% if theater.id == 1 %}
-          <p>捷運：市政府站3號出口、捷運象山站1號出口、台北101/世貿站4號出口</p>
-          <p>公車：可搭乘284、202、266、611、612、621、20（松壽路口下）</p>
-          <p>
-            停車場：<br>
-            1. A16停車場：汽車50元/半小時（平日上限330元，假日無上限優惠），機車計次80元<br>
-            2. A17停車場：汽車50元/半小時（平日上限300元，假日無上限優惠），機車計次80元
-          </p>
-        {% else %}
-          <p>此影城交通資訊尚未補上。</p>
-        {% endif %}
+        <div class="info-label">🚌 交通資訊：</div>
+        <p>{{ theater.traffic_html | safe }}</p>
       </div>
 
+      {% if theater.company %}
       <div class="info-item">
-        <div class="info-label">❓ 營業人名稱與統編：</div>
-        {% if theater.id == 1 %}
-          <p>威秀影城(股)公司信義分公司 16431011</p>
-        {% else %}
-          <p>之後可以在這裡放統一編號。</p>
-        {% endif %}
+        <div class="info-label">❓ 統編：</div>
+        <p>{{ theater.company }}</p>
       </div>
+      {% endif %}
     </div>
 
-    <!-- 右邊地圖區（目前用圖片，之後你要換 Google Map iframe 也可以）-->
     <div class="info-map">
-      {% if theater.id == 1 %}
-        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7229.932523656898!2d121.567237!3d25.035219!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442abb09421e3c9%3A0x610b7639c1605031!2zMTEw5Y-w54Gj6Ie65YyX5biC5L-h576p5Y2A5p2-5aO96LevMjDomZ8!5e0!3m2!1szh-TW!2sus!4v1765338701441!5m2!1szh-TW!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {% if theater.map_embed %}
+      <iframe
+        src="{{ theater.map_embed }}"
+        width="100%" height="360" style="border:0;"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
       {% else %}
-        <div class="map-placeholder">此影城地圖尚未建立</div>
+      <div class="map-placeholder">尚未設定地圖</div>
       {% endif %}
     </div>
   </div>
