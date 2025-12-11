@@ -28,7 +28,7 @@
     background: #f7f7f7;
   }
   .action-btn {
-    padding: 6px 10px;
+    padding: 4px 8px;
     font-size: 14px;
     border-radius: 5px;
     cursor: pointer;
@@ -48,17 +48,6 @@
 {% block content %}
 <div class="members-container">
   <h1>會員列表</h1>
-
-  <!-- 顯示 flash 訊息 -->
-  {% with messages = get_flashed_messages() %}
-    {% if messages %}
-      <div class="flash-msg">
-        {% for msg in messages %}
-          <p>{{ msg }}</p>
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% endwith %}
 
   {% if members %}
   <table>
@@ -88,18 +77,8 @@
         <td>{{ m.bank_account }}</td>
         <td>{{ m.created_at }}</td>
         <td>
-          <!-- 編輯按鈕 -->
-          <a href="{{ url_for('admin_edit_member', member_id=m.id) }}" class="action-btn edit-btn">
-            編輯
-          </a>
-
-          <!-- 刪除按鈕 -->
-          <form action="{{ url_for('admin_delete_member', member_id=m.id) }}" method="POST" style="display:inline;">
-            <button class="action-btn delete-btn"
-                    onclick="return confirm('確定要刪除此會員嗎？')">
-              刪除
-            </button>
-          </form>
+          <button class="action-btn edit-btn">編輯</button>
+          <button class="action-btn delete-btn">刪除</button>
         </td>
       </tr>
       {% endfor %}
@@ -111,3 +90,4 @@
   {% endif %}
 </div>
 {% endblock %}
+
