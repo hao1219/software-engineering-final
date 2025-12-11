@@ -1,9 +1,9 @@
-from flask import Flask, render_template
-from flask import Flask, render_template, request
 
-from flask import Flask, render_template, request, redirect, url_for, session
-import database  # 剛寫的 database.py
+from flask import Flask, render_template, request, redirect, url_for, session, flash
+from database import get_all_members, delete_member, update_member, get_db_connection
 import re
+import database
+
 
 app = Flask(__name__)
 app.secret_key = "yoursecret"
@@ -79,13 +79,6 @@ def register():
         return redirect("/")
 
     return render_template("auth/register.html")
-
-
-#新增一個後台查看註冊名單的頁面
-@app.route("/admin/members")
-def admin_members():
-    members = database.get_all_members()
-    return render_template("admin/members.html", members=members)
 
 
 @app.route("/forgot")
@@ -653,6 +646,57 @@ def order_list():
 @app.route("/orders/<int:order_id>")
 def order_detail(order_id):
     return render_template("orders/detail.html", order_id=order_id)
+
+
+
+
+# 後台：會員列表
+@app.route("/admin/members")
+def admin_members():
+    members = get_all_members()
+    return render_template("admin/members.html", members=members)
+
+# 刪除會員
+@app.route("/admin/member/delete/<int:member_id>", methods=["POST"])
+def admin_delete_member(member_id):
+    delete_member(member_id)
+    flash("會員已成功刪除", "success")
+    return redirect(url_for("admin_members"))
+
+# 顯示編輯會員表單
+@app.route("/admin/member/edit/<int:member_id>")
+def admin_edit_member(member_id):
+    member = database.get_member_by_id(member_id)
+    if not member:
+        flash("會員不存在")
+        return redirect(url_for("admin_members"))
+    return render_template("admin/edit_member.html", member=member)
+
+# 更新會員資料
+@app.route("/admin/member/update/<int:member_id>", methods=["POST"])
+def admin_update_member(member_id):
+    username = request.form["username"]
+    id_number = request.form["id_number"]
+    email = request.form["email"]
+    phone = request.form["phone"]
+    birthday = request.form["birthday"]
+    bank_account = request.form["bank_account"]
+    password = request.form["password"]
+
+    # 密碼留空不修改
+    if password:
+        password_hash = generate_password_hash(password)
+    else:
+        user = database.get_member_by_id(member_id)
+        password_hash = user["password"]
+
+    success = database.update_member(member_id, username, id_number, email, phone, birthday, bank_account, password_hash)
+    if success:
+        flash("會員資料更新成功")
+    else:
+        flash("Email 或身份證已存在，更新失敗")
+
+    return redirect(url_for("admin_members"))
 
 
 if __name__ == "__main__":
