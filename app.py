@@ -6,6 +6,7 @@ app.secret_key = "yoursecret"
 
 # 啟動伺服器時建立資料庫
 database.init_db()
+database.init_order_db() # 建立訂票相關表
 
 # ================= 影城資料（之後可搬進資料庫） =================
 THEATERS = [
@@ -1317,13 +1318,28 @@ def booking_confirm():
 # ================= 訂票記錄 =================
 @app.route("/orders")
 def order_list():
-    return render_template("orders/list.html")
+    # 先暫時用假會員 ID
+    user_id = 1
+
+    orders = database.get_orders_by_user(user_id)
+
+    # orders 是 list of dict，每筆包含：
+    # id, movie_title, theater_name, datetime, seats, total_price, status
+    print("orders:", orders)  # <--- 看終端機是否抓到資料
+    return render_template("orders/list.html", orders=orders)
 
 
 @app.route("/orders/<int:order_id>")
 def order_detail(order_id):
+    order = database.get_order_detail(order_id)
+    if not order:
+        return "訂單不存在", 404
     return render_template("orders/detail.html", order_id=order_id)
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5001)
+
+    app.run(debug=True, port=5000)
+
+
+

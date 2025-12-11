@@ -1,42 +1,17 @@
-{% extends "base.html" %}
-
-{% block title %}訂票紀錄 - 威力影城{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/orders.css') }}">
-{% endblock %}
-
-{% block content %}
-<section class="orders-section">
-  <h1>訂票紀錄</h1>
-
-  <table class="orders-table">
-    <thead>
-      <tr>
-        <th>訂單編號</th>
-        <th>電影名稱</th>
-        <th>影城</th>
-        <th>場次時間</th>
-        <th>票數</th>
-        <th>狀態</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>20251206001</td>
-        <td>電影名稱A</td>
-        <td>台北信義</td>
-        <td>2025/12/25 19:30</td>
-        <td>2</td>
-        <td>已完成</td>
-        <td>
-          <a href="{{ url_for('order_detail', order_id=1) }}">查看</a>｜
-          <a href="#">重寄確認信</a>｜
-          <a href="#">取消</a>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-{% endblock %}
+<tbody>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.id }}</td>
+    <td>{{ o.movie_title }}</td>
+    <td>{{ o.theater_name }}</td>
+    <td>{{ o.datetime }}</td>
+    <td>{{ o.ticket_count }}</td>
+    <td>{{ o.status }}</td>
+    <td>
+      <a href="{{ url_for('order_detail', order_id=o.id) }}">查看</a>｜
+      <a href="#">重寄確認信</a>｜
+      <a href="#">取消</a>
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
