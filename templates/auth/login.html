@@ -10,12 +10,23 @@
 <section class="auth-section">
   <div class="auth-card">
     <h1>會員登入</h1>
-    <form>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
       <label>電子郵件
-        <input type="email" placeholder="請輸入Email">
+        <input type="email" name="email" placeholder="請輸入Email" required>
       </label>
       <label>密碼
-        <input type="password" placeholder="請輸入密碼">
+        <input type="password" name="password" placeholder="請輸入密碼" required>
       </label>
       <button type="submit" class="auth-btn">登入</button>
     </form>

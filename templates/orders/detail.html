@@ -8,24 +8,119 @@
 
 {% block content %}
 <section class="orders-section">
-  <h1>訂單明細（ID：{{ order_id }}）</h1>
+  <h1>訂單明細（ID：#{{ order.id }}）</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
 
   <div class="order-detail-box">
-    <p><strong>訂單編號：</strong>20251206001</p>
-    <p><strong>電影名稱：</strong>電影名稱A</p>
-    <p><strong>影城：</strong>台北信義威力</p>
-    <p><strong>場次時間：</strong>2025/12/25 19:30</p>
-    <p><strong>座位：</strong>G10, G11</p>
-    <p><strong>票種：</strong>全票 x2</p>
-    <p><strong>餐飲：</strong>爆米花套餐 x1</p>
-    <p><strong>付款方式：</strong>信用卡</p>
-    <p><strong>訂單狀態：</strong>已完成</p>
+    <p><strong>訂單編號：</strong>#{{ order.id }}</p>
+    <p><strong>電影名稱：</strong>{{ order.movie_title }}</p>
+    <p><strong>影城：</strong>{{ order.theater_name }}</p>
+    <p><strong>場次時間：</strong>{{ order.show_date }} {{ order.show_time }}</p>
+    <p><strong>座位：</strong>{{ order.seats }}</p>
+    <p><strong>票數：</strong>{{ order.ticket_count }} 張</p>
+    <p><strong>總金額：</strong>${{ order.total_price }}</p>
+    <p><strong>付款方式：</strong>
+      {% if order.payment_method == 'credit_card' %}信用卡
+      {% elif order.payment_method == 'cash' %}現金
+      {% elif order.payment_method == 'bank_transfer' %}銀行轉帳
+      {% else %}{{ order.payment_method }}
+      {% endif %}
+    </p>
+    <p><strong>訂單狀態：</strong>
+      {% if order.status == 'confirmed' %}
+        <span style="color: #28a745; font-weight: bold;">已確認</span>
+      {% elif order.status == 'pending' %}
+        <span style="color: #ffc107; font-weight: bold;">處理中</span>
+      {% elif order.status == 'cancelled' %}
+        <span style="color: #dc3545; font-weight: bold;">已取消</span>
+      {% else %}
+        {{ order.status }}
+      {% endif %}
+    </p>
+    <p><strong>訂票時間：</strong>{{ order.created_at }}</p>
   </div>
 
   <div class="order-actions">
-    <button>重寄確認信</button>
-    <button>修改訂單</button>
-    <button>取消訂單</button>
+    <a href="{{ url_for('order_list') }}" class="btn btn-secondary">返回訂票紀錄</a>
+    {% if order.status == 'confirmed' %}
+      <button class="btn btn-primary" onclick="alert('功能開發中...')">重寄確認信</button>
+    {% endif %}
   </div>
 </section>
+
+<style>
+.alert {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.alert-success {
+  color: #155724;
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+.order-detail-box {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.order-detail-box p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.order-actions {
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  margin-right: 10px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #545b62;
+}
+</style>
 {% endblock %}

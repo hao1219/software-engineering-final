@@ -1,17 +1,158 @@
-<tbody>
-  {% for o in orders %}
-  <tr>
-    <td>{{ o.id }}</td>
-    <td>{{ o.movie_title }}</td>
-    <td>{{ o.theater_name }}</td>
-    <td>{{ o.datetime }}</td>
-    <td>{{ o.ticket_count }}</td>
-    <td>{{ o.status }}</td>
-    <td>
-      <a href="{{ url_for('order_detail', order_id=o.id) }}">查看</a>｜
-      <a href="#">重寄確認信</a>｜
-      <a href="#">取消</a>
-    </td>
-  </tr>
-  {% endfor %}
-</tbody>
+{% extends "base.html" %}
+
+{% block title %}訂票紀錄 - 威力影城{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/orders.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="orders-section">
+  <h1>我的訂票紀錄</h1>
+  
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% if orders %}
+    <div class="orders-table">
+      <table>
+        <thead>
+          <tr>
+            <th>訂單編號</th>
+            <th>電影名稱</th>
+            <th>影城</th>
+            <th>場次時間</th>
+            <th>張數</th>
+            <th>總價</th>
+            <th>狀態</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>#{{ order.id }}</td>
+            <td>{{ order.movie_title }}</td>
+            <td>{{ order.theater_name }}</td>
+            <td>{{ order.show_date }} {{ order.show_time }}</td>
+            <td>{{ order.ticket_count }}</td>
+            <td>${{ order.total_price }}</td>
+            <td>
+              {% if order.status == 'confirmed' %}
+                <span class="status-confirmed">已確認</span>
+              {% elif order.status == 'pending' %}
+                <span class="status-pending">處理中</span>
+              {% elif order.status == 'cancelled' %}
+                <span class="status-cancelled">已取消</span>
+              {% else %}
+                {{ order.status }}
+              {% endif %}
+            </td>
+            <td>
+              <a href="{{ url_for('order_detail', order_id=order.id) }}">查看詳情</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="no-orders">
+      <p>您尚未有任何訂票紀錄</p>
+      <a href="{{ url_for('booking_select') }}" class="btn btn-primary">立即訂票</a>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+.orders-section {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.orders-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.orders-table th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+.status-confirmed {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.status-cancelled {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.no-orders {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.no-orders p {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.alert {
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.alert-success {
+  color: #155724;
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+</style>
+{% endblock %}

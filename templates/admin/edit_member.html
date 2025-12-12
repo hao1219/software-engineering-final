@@ -56,9 +56,6 @@
     <label>姓名：</label>
     <input type="text" name="username" value="{{ member.username }}" required>
 
-    <label>身分證：</label>
-    <input type="text" name="id_number" value="{{ member.id_number }}" required>
-
     <label>Email：</label>
     <input type="email" name="email" value="{{ member.email }}" required>
 
@@ -67,9 +64,6 @@
 
     <label>生日：</label>
     <input type="date" name="birthday" value="{{ member.birthday }}" required>
-
-    <label>銀行帳號：</label>
-    <input type="text" name="bank_account" value="{{ member.bank_account }}" required pattern="\d+" title="請輸入數字帳號">
 
     <label>密碼（如不修改請留空）：</label>
     <input type="password" name="password" placeholder="留空則不修改">

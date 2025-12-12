@@ -1,5 +1,6 @@
 
 from flask import Flask, render_template, request, redirect, url_for, session, flash
+from werkzeug.security import generate_password_hash
 from database import get_all_members, delete_member, update_member, get_db_connection
 import re
 import database
@@ -10,6 +11,8 @@ app.secret_key = "yoursecret"
 
 # 啟動伺服器時建立資料庫
 database.init_db()
+# 創建示例訂單（僅在沒有訂單時創建）
+database.create_sample_orders()
 
 # 首頁
 @app.route("/")
@@ -18,9 +21,33 @@ def index():
 
 
 # 4.1 會員系統
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "POST":
+        email = request.form["email"].strip()
+        password = request.form["password"]
+        
+        # 驗證使用者
+        user = database.get_user_by_email_password(email, password)
+        if user:
+            # 登入成功，設定 session
+            session["user_id"] = user["id"]
+            session["user_email"] = user["email"]
+            flash("登入成功！", "success")
+            return redirect(url_for("index"))
+        else:
+            flash("電子郵件或密碼錯誤", "error")
+            return render_template("auth/login.html")
+    
     return render_template("auth/login.html")
+
+
+# 登出
+@app.route("/logout")
+def logout():
+    session.clear()
+    flash("已成功登出", "success")
+    return redirect(url_for("index"))
 
 
 # -----------------------
@@ -30,19 +57,13 @@ def login():
 def register():
     if request.method == "POST":
         name = request.form["username"].strip()
-        id_number = request.form["id_number"].strip().upper()
         email = request.form["email"].strip()
         phone = request.form["phone"].strip()
         birthday = request.form["birthday"].strip()
-        bank = request.form["bank_account"].strip()
         password = request.form["password"]
         confirm_password = request.form["confirm_password"]
 
         # ========= 後端驗證 =========
-
-        # 身分證格式
-        if not re.match(r"^[A-Z][12]\d{8}$", id_number):
-            return render_template("auth/register.html", error="身分證格式錯誤")
 
         # 信箱格式
         if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
@@ -52,17 +73,9 @@ def register():
         if not re.match(r"^09\d{8}$", phone):
             return render_template("auth/register.html", error="手機格式錯誤（09xxxxxxxx）")
 
-        # 銀行帳號格式
-        if not re.match(r"^\d{10,14}$", bank):
-            return render_template("auth/register.html", error="銀行帳號格式錯誤（10–14碼）")
-
         # 密碼一致
         if password != confirm_password:
             return render_template("auth/register.html", error="兩次密碼不相符")
-
-        # 身分證已存在
-        if database.id_exists(id_number):
-            return render_template("auth/register.html", error="此身分證已註冊")
 
         # Email 已存在
         if database.email_exists(email):
@@ -70,7 +83,7 @@ def register():
 
         # ========= 寫入資料庫 =========
         database.register_user(
-            name, id_number, email, phone, birthday, bank, password
+            name, email, phone, birthday, password
         )
 
         # ========= 自動登入（寫入 session） =========
@@ -86,9 +99,47 @@ def forgot():
     return render_template("auth/forgot_password.html")
 
 
-@app.route("/member")
+@app.route("/member", methods=["GET", "POST"])
 def member_profile():
-    return render_template("member/profile.html")
+    # 檢查是否已登入
+    if "user_id" not in session:
+        flash("請先登入", "error")
+        return redirect(url_for("login"))
+    
+    user_id = session["user_id"]
+    
+    if request.method == "POST":
+        # 處理資料更新
+        username = request.form["username"].strip()
+        email = request.form["email"].strip()
+        phone = request.form["phone"].strip()
+        birthday = request.form["birthday"]
+        
+        # 取得目前使用者資料
+        current_user = database.get_member_by_id(user_id)
+        if not current_user:
+            flash("使用者不存在", "error")
+            return redirect(url_for("login"))
+        
+        # 更新資料
+        success = database.update_member(
+            user_id, username, email, phone, birthday, current_user["password"]
+        )
+        
+        if success:
+            # 更新 session 中的 email (如果有修改)
+            session["user_email"] = email
+            flash("資料更新成功！", "success")
+        else:
+            flash("Email 已被其他使用者使用", "error")
+    
+    # 取得使用者資料
+    user = database.get_member_by_id(user_id)
+    if not user:
+        flash("使用者不存在", "error")
+        return redirect(url_for("login"))
+    
+    return render_template("member/profile.html", user=user)
 
 # 影城介紹（Theater）
 @app.route("/theater")
@@ -632,20 +683,70 @@ def booking_payment():
     return render_template("booking/payment.html")
 
 
-@app.route("/booking/confirm")
+@app.route("/booking/confirm", methods=["GET", "POST"])
 def booking_confirm():
+    if request.method == "POST":
+        # 檢查是否已登入
+        if "user_id" not in session:
+            flash("請先登入", "error")
+            return redirect(url_for("login"))
+        
+        # 取得表單資料
+        movie_title = request.form.get("movie_title", "電影名稱A")
+        theater_name = request.form.get("theater_name", "台北信義威力")
+        show_date = request.form.get("show_date", "2025-12-25")
+        show_time = request.form.get("show_time", "19:30")
+        seats = request.form.get("seats", "G10,G11")
+        ticket_count = int(request.form.get("ticket_count", "2"))
+        total_price = int(request.form.get("total_price", "750"))
+        payment_method = request.form.get("payment_method", "credit_card")
+        
+        user_id = session["user_id"]
+        
+        # 建立訂單
+        order_id = database.create_order(
+            user_id, movie_title, theater_name, show_date, 
+            show_time, seats, ticket_count, total_price, payment_method
+        )
+        
+        if order_id:
+            flash("訂票成功！", "success")
+            return redirect(url_for("order_detail", order_id=order_id))
+        else:
+            flash("訂票失敗，請重試", "error")
+    
     return render_template("booking/confirm.html")
 
 
 # 4.4 訂票記錄
 @app.route("/orders")
 def order_list():
-    return render_template("orders/list.html")
+    # 檢查是否已登入
+    if "user_id" not in session:
+        flash("請先登入", "error")
+        return redirect(url_for("login"))
+    
+    user_id = session["user_id"]
+    orders = database.get_user_orders(user_id)
+    
+    return render_template("orders/list.html", orders=orders)
 
 
 @app.route("/orders/<int:order_id>")
 def order_detail(order_id):
-    return render_template("orders/detail.html", order_id=order_id)
+    # 檢查是否已登入
+    if "user_id" not in session:
+        flash("請先登入", "error")
+        return redirect(url_for("login"))
+    
+    user_id = session["user_id"]
+    order = database.get_order_by_id(order_id, user_id)
+    
+    if not order:
+        flash("訂單不存在或無權限查看", "error")
+        return redirect(url_for("order_list"))
+    
+    return render_template("orders/detail.html", order=order)
 
 
 
@@ -676,11 +777,9 @@ def admin_edit_member(member_id):
 @app.route("/admin/member/update/<int:member_id>", methods=["POST"])
 def admin_update_member(member_id):
     username = request.form["username"]
-    id_number = request.form["id_number"]
     email = request.form["email"]
     phone = request.form["phone"]
     birthday = request.form["birthday"]
-    bank_account = request.form["bank_account"]
     password = request.form["password"]
 
     # 密碼留空不修改
@@ -690,7 +789,7 @@ def admin_update_member(member_id):
         user = database.get_member_by_id(member_id)
         password_hash = user["password"]
 
-    success = database.update_member(member_id, username, id_number, email, phone, birthday, bank_account, password_hash)
+    success = database.update_member(member_id, username, email, phone, birthday, password_hash)
     if success:
         flash("會員資料更新成功")
     else:
@@ -701,4 +800,5 @@ def admin_update_member(member_id):
 
 if __name__ == "__main__":
     database.init_db()  # <-- 啟動時建立資料表
-    app.run(debug=True, port=5000)
+    database.create_sample_orders()  # 創建示例資料
+    app.run(debug=True, host='0.0.0.0', port=5001)

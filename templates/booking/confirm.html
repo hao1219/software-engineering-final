@@ -20,8 +20,19 @@
     <p><strong>總金額：</strong>$750</p>
   </div>
 
-  <div class="booking-summary">
-    <a href="{{ url_for('order_list') }}" class="booking-next-btn">確認送出訂票</a>
-  </div>
+  <form method="POST">
+    <input type="hidden" name="movie_title" value="電影名稱A">
+    <input type="hidden" name="theater_name" value="台北信義威力">
+    <input type="hidden" name="show_date" value="2025-12-25">
+    <input type="hidden" name="show_time" value="19:30">
+    <input type="hidden" name="seats" value="G10,G11">
+    <input type="hidden" name="ticket_count" value="2">
+    <input type="hidden" name="total_price" value="750">
+    <input type="hidden" name="payment_method" value="credit_card">
+    
+    <div class="booking-summary">
+      <button type="submit" class="booking-next-btn">確認送出訂票</button>
+    </div>
+  </form>
 </section>
 {% endblock %}
